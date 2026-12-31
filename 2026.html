@@ -1,0 +1,409 @@
+<!-- ... existing code ... -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #02070c;
+      --grid-line: rgba(255, 255, 255, 0.085);
+      --crimson: #ff3b6b;
+      --cyan: #3bf4fb;
+      --violet: #d16bff;
+      --mint: #38f9a5;
+      --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: #f4f9fc;
+      font-family: var(--font-body) !important;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 62, 84, 0.25) 0%, transparent 60%),
+        linear-gradient(180deg, #02070c 0%, #030b12 100%);
+    }
+
+    .font-editorial { font-family: var(--font-editorial) !important; }
+    .font-condensed { font-family: var(--font-display) !important; }
+    .font-mono-tech { font-family: var(--font-mono) !important; }
+    .font-body { font-family: var(--font-body) !important; }
+
+    /* Centered Mobile-First App Shell */
+<!-- ... existing code ... -->
+    /* ==================== SCREEN 2: BOARD (9:16 CONTAINER-LOCKED) ==================== */
+    .board-utility-bar {
+      width: 100%;
+      max-width: 430px;
+      padding: 8px 12px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 25;
+    }
+
+    .board-stage {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 9 / 16;
+      container-type: inline-size;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(16, 72, 92, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(14, 62, 78, 0.34) 0%, transparent 50%),
+        linear-gradient(180deg, #040c14 0%, #06141e 50%, #030910 100%);
+    }
+
+    .board-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 21%;
+      padding: 2.8cqw 5.2cqw 1.2cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.2cqw;
+      box-sizing: border-box;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .board-title-main {
+      font-family: var(--font-display) !important;
+      font-weight: 400;
+      font-size: clamp(28px, 13.2cqw, 56px);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin: 0.3cqw 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .board-hotspot {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.4cqw 2.2cqw;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.3s ease;
+      z-index: 10;
+    }
+
+    .board-hotspot-inner {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .board-bubble-title {
+      font-family: var(--font-display) !important;
+      font-weight: 400;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 0.98;
+      max-width: 100%;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      word-break: break-word;
+    }
+
+    .board-bubble-title.is-single-line {
+      -webkit-line-clamp: 1;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Small bubble compact opened badge */
+    .mini-done-badge {
+      position: absolute;
+      top: 6%;
+      right: 5%;
+      font-family: var(--font-mono) !important;
+      font-size: clamp(7px, 1.85cqw, 10px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.45cqw 1.1cqw;
+      border-radius: 3px;
+      color: #38f9a5;
+      background: rgba(4, 24, 26, 0.78);
+      border: 1px solid rgba(56, 249, 165, 0.65);
+      box-shadow: 0 0 12px rgba(56, 249, 165, 0.4);
+      pointer-events: none;
+      line-height: 1;
+      z-index: 15;
+    }
+
+    /* Fallback wireframe when board_bg.jpg is not yet loaded */
+<!-- ... existing code ... -->
+    /* Liquid Glass CTA inside Chrome Frame */
+    .btn-chrome-stage {
+      position: relative;
+      width: 100%;
+      padding: 10px 0;
+      overflow: visible;
+    }
+
+    .btn-chrome-frame-img {
+      position: absolute;
+      left: -13%;
+      top: 50%;
+      width: 126%;
+      height: 220%;
+      transform: translateY(-50%) scale(1.28, 1.45);
+      transform-origin: center center;
+      object-fit: fill;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      user-select: none;
+      z-index: 20;
+      -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
+      mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
+    }
+
+    .liquid-glass-cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 15px;
+      font-family: var(--font-body) !important;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(22, 146, 214, 0.58) 0%, rgba(59, 244, 251, 0.36) 50%, rgba(14, 92, 158, 0.68) 100%);
+      border: 1.5px solid rgba(205, 244, 255, 0.82);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.78),
+        inset 0 -4px 12px rgba(6, 48, 86, 0.75),
+        0 0 28px rgba(59, 244, 251, 0.4),
+        0 12px 26px rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+<!-- ... existing code ... -->
+    <!-- ==================== SCREEN 2: CALENDAR BOARD ==================== -->
+    <section id="screenBoard" class="hidden screen-enter relative min-h-[100dvh] w-full flex flex-col justify-start items-center bg-[#030a10] pb-4">
+      <!-- Non-overlapping top utility bar outside 9:16 board -->
+      <div class="board-utility-bar">
+        <button id="btnBackToSplash" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1 rounded border border-sky-200/25 bg-[#041018]/75 text-sky-100/80">
+          ← МКАД
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btnResetProgress" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-slate-300/75 hover:text-cyan-200 transition-colors px-2.5 py-1 rounded border border-white/15 bg-[#041018]/70">
+            СБРОСИТЬ
+          </button>
+          <button id="btnBoardAssets" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1 rounded border border-cyan-300/35 bg-[#04121c]/80 text-cyan-100/95">
+            [ АССЕТЫ ]
+          </button>
+        </div>
+      </div>
+
+      <div id="boardStage" class="board-stage board-fallback-mode">
+        <!-- Exact board_bg.jpg (9:16) -->
+        <img id="imgBoardBg" src="./assets/board_bg.jpg" alt="" class="hidden absolute inset-0 w-full h-full object-fill z-0 select-none pointer-events-none" />
+
+        <!-- Dedicated Non-Overlapping Header Zone (strictly top 0-21% of 9:16 stage) -->
+        <header class="board-header">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="font-mono-tech uppercase truncate" style="font-size: clamp(8px, 2.75cqw, 12px); letter-spacing: 0.12em; color: rgba(215, 240, 245, 0.82);">
+              БФ «ПОМОЩЬ» • ДАЙДЖЕСТ 2026
+            </span>
+          </div>
+
+          <!-- Row 2: Giant Anton Title -->
+          <h2 class="board-title-main select-none">
+            СПОЙЛЕРЫ 2026
+          </h2>
+
+          <!-- Row 3: Counter Badge -->
+          <div class="flex items-center justify-between gap-2">
+            <div id="boardCounter" class="counter-bracket whitespace-nowrap" style="font-size: clamp(8.5px, 2.75cqw, 12px); padding: 0.7cqw 2.2cqw;">
+              [ ОТКРЫТО: 0 / 9 ]
+            </div>
+          </div>
+        </header>
+
+        <!-- 9 Precisely Positioned Hotspots over board_bg.jpg organic chrome shapes -->
+        <div id="hotspotsLayer" class="absolute inset-0 z-10"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: CASE MODAL ==================== -->
+<!-- ... existing code ... -->
+          <!-- STATE 1 FOOTER: Хватит депрессовать + Wide Chrome-Framed CTA -->
+          <div id="minusFooter" class="px-4 flex flex-col items-center">
+            <p class="font-mono-tech text-[11px] tracking-[0.18em] text-cyan-100/75 uppercase mb-3">
+              Хватит депрессовать
+            </p>
+            <div class="btn-chrome-stage">
+              <!-- Full-bleed melting liquid-chrome PNG overlay around the button -->
+              <img id="imgBtnChrome" src="./assets/btn_chrome.png" alt="" aria-hidden="true" class="hidden btn-chrome-frame-img" />
+              <button id="btnAcceptHelp" type="button" class="liquid-glass-cta relative z-10">
+                ПРИНЯТЬ БОЛЬШУЮ ПОМОЩЬ
+              </button>
+            </div>
+          </div>
+
+          <!-- STATE 2 FOOTER: ← К МИНУСУ | 0(X+1) → -->
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 7. SCREEN 2: BOARD RENDERING + AUTO-FIT TEXT
+    // =========================================================================
+    function fitBoardTitles() {
+      const titles = hotspotsLayer.querySelectorAll('.board-bubble-title');
+      titles.forEach((el) => {
+        const host = el.closest('.board-hotspot');
+        if (!host) return;
+        const basePx = parseFloat(el.dataset.basePx || '16');
+        let currentPx = basePx;
+        el.style.fontSize = `${currentPx}px`;
+
+        const maxH = Math.max(18, host.clientHeight - 24);
+        const maxW = Math.max(36, host.clientWidth - 16);
+        let guard = 0;
+
+        while (guard < 16 && (el.scrollHeight > maxH || el.scrollWidth > maxW)) {
+          currentPx *= 0.9;
+          el.style.fontSize = `${currentPx.toFixed(1)}px`;
+          guard++;
+        }
+      });
+    }
+
+    function renderBoard() {
+      boardCounter.textContent = `[ ОТКРЫТО: ${openedIds.size} / ${CASES.length} ]`;
+      hotspotsLayer.innerHTML = '';
+
+      const stageW = boardStage.clientWidth || 430;
+
+      CASES.forEach((c, idx) => {
+        const isOpened = openedIds.has(c.id);
+        const bs = c.boardStyle || {};
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `board-hotspot ${isOpened ? 'is-opened' : ''}`;
+        btn.style.top = c.hotspot.top;
+        btn.style.left = c.hotspot.left;
+        btn.style.width = c.hotspot.width;
+        btn.style.height = c.hotspot.height;
+        if (bs.paddingLeft) btn.style.paddingLeft = bs.paddingLeft;
+        btn.setAttribute('aria-label', `Открыть кейс ${c.id}: ${c.title}`);
+
+        const cqwMatch = String(bs.titleSize || '3.3cqw').match(/([\d.]+)/);
+        const baseCqw = cqwMatch ? parseFloat(cqwMatch[1]) : 3.3;
+        const basePx = Math.max(9.5, (stageW * baseCqw) / 100);
+
+        const titleClasses = [
+          'board-bubble-title',
+          bs.nowrap ? 'is-single-line' : ''
+        ].filter(Boolean).join(' ');
+
+        const titleStyles = [
+          `font-size: ${basePx.toFixed(1)}px`,
+          bs.lineHeight ? `line-height: ${bs.lineHeight}` : '',
+          bs.maxWidth ? `max-width: ${bs.maxWidth}` : ''
+        ].filter(Boolean).join('; ');
+
+        let openedOverlayHtml = '';
+        if (isOpened) {
+          if (bs.isLarge) {
+            openedOverlayHtml = `
+              <div class="absolute pointer-events-none" style="right: 3%; top: ${bs.stampTop || '14%'}; max-width: 36%; z-index: 15;">
+                <span class="laser-stamp leading-tight" style="font-size: clamp(7.5px, 2.7cqw, 11.5px); padding: 1cqw 1.8cqw;">
+                  <span class="tick-plus text-cyan-300 -top-1.5 -left-1.5">+</span>
+                  <span class="tick-plus text-emerald-300 -bottom-1.5 -right-1.5">+</span>
+                  <span class="laser-stamp-text">ПОМОЩЬ<br>ДОШЛА</span>
+                </span>
+              </div>
+            `;
+          } else {
+            openedOverlayHtml = `<span class="mini-done-badge">[ ✓ ДОШЛА ]</span>`;
+          }
+        }
+
+        btn.innerHTML = `
+          <div class="hotspot-glow"></div>
+          <div class="board-hotspot-inner">
+            <div class="font-mono-tech leading-none text-cyan-100/75" style="font-size: clamp(7.5px, 2.35cqw, 10.5px); margin-bottom: 0.6cqw;">${c.id}</div>
+            <div class="${titleClasses}" data-base-px="${basePx.toFixed(1)}" style="${titleStyles}">
+              ${c.boardTitle || c.title}
+            </div>
+          </div>
+          ${openedOverlayHtml}
+        `;
+
+        btn.addEventListener('click', () => openCaseModal(idx));
+        hotspotsLayer.appendChild(btn);
+      });
+
+      requestAnimationFrame(fitBoardTitles);
+    }
+
+    // =========================================================================
+    // 8. SCREEN 3: CASE MODAL RENDERING
+<!-- ... existing code ... -->
+    window.addEventListener('resize', () => {
+      resizeThree();
+      fitBoardTitles();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!assetDrawer.classList.contains('hidden')) assetDrawer.classList.add('hidden');
+        else if (!screenModal.classList.contains('hidden')) closeCaseModal();
+      }
+    });
+
+    // Boot on window.onload
+    window.onload = function () {
+      refreshGlobalAssets();
+      renderBoard();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitBoardTitles);
+      }
+      buildAssetDrawer();
+      initThreeEngine();
+      animateLoop();
+    };
+  </script>
+</body>
+</html>
