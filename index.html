@@ -1,20 +1,28 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>СПОЙЛЕРЫ 2026: ЗА ПРЕДЕЛАМИ КАПИТОЛИЯ — БФ «Помощь»</title>
+
+  <!-- Google Fonts: Oswald, Sofia Sans Extra Condensed, Cormorant Garamond, JetBrains Mono, Golos Text -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Oswald:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --bg-outer: #02070c;
-      --grid-line: rgba(255, 255, 255, 0.085);
-      --crimson: #ff3b6b;
-      --cyan: #3bf4fb;
-      --violet: #d16bff;
-      --mint: #38f9a5;
-      --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+      --bg-outer: #02060c;
+      --font-display: 'Oswald', 'Sofia Sans Extra Condensed', sans-serif;
       --font-editorial: 'Cormorant Garamond', Georgia, serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     * {
@@ -28,28 +36,112 @@
       min-height: 100dvh;
       background-color: var(--bg-outer);
       color: #f4f9fc;
-      font-family: var(--font-body) !important;
+      font-family: var(--font-body);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(16, 62, 84, 0.25) 0%, transparent 60%),
-        linear-gradient(180deg, #02070c 0%, #030b12 100%);
+        radial-gradient(circle at 50% 0%, rgba(15, 58, 128, 0.24) 0%, transparent 56%),
+        linear-gradient(180deg, #02060c 0%, #030912 100%);
     }
 
-    .font-editorial { font-family: var(--font-editorial) !important; }
-    .font-condensed { font-family: var(--font-display) !important; }
-    .font-mono-tech { font-family: var(--font-mono) !important; }
-    .font-body { font-family: var(--font-body) !important; }
+    .font-display { font-family: var(--font-display); }
+    .font-editorial { font-family: var(--font-editorial); }
+    .font-body { font-family: var(--font-body); }
+    .font-mono-tech { font-family: var(--font-mono); }
 
-    /* Centered Mobile-First App Shell */
-<!-- ... existing code ... -->
-    /* ==================== SCREEN 2: BOARD (9:16 CONTAINER-LOCKED) ==================== */
+    /* Mobile-First Centered App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      position: relative;
+      background: #02060c;
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.92);
+    }
+
+    .screen-enter {
+      animation: screenFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== SCREEN 1: SPLASH («ЗА ПРЕДЕЛАМИ КАПИТОЛИЯ») ==================== */
+    .splash-bg {
+      background-color: #02060c;
+      background-image:
+        linear-gradient(180deg, rgba(2, 6, 12, 0.86) 0%, rgba(4, 11, 24, 0.36) 38%, rgba(4, 11, 24, 0.56) 74%, rgba(2, 6, 12, 0.94) 100%),
+        radial-gradient(circle at 48% 56%, rgba(226, 98, 22, 0.62) 0%, rgba(108, 34, 14, 0.42) 34%, rgba(4, 11, 24, 0.95) 78%);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .comment-glass {
+      background: rgba(6, 16, 32, 0.6);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.28s ease;
+    }
+
+    .comment-glass:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .liquid-splash-cta {
+      position: relative;
+      width: 100%;
+      border: 1px solid rgba(165, 226, 255, 0.65);
+      border-radius: 16px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(28, 128, 190, 0.48) 0%, rgba(93, 249, 255, 0.26) 52%, rgba(12, 74, 116, 0.62) 100%);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      box-shadow:
+        0 16px 36px rgba(2, 10, 22, 0.65),
+        0 0 28px rgba(93, 249, 255, 0.24),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.64),
+        inset 0 -3px 8px rgba(4, 22, 42, 0.56);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .liquid-splash-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 46%, transparent 66%);
+      transform: translateX(-125%);
+      transition: transform 0.65s ease;
+    }
+
+    .liquid-splash-cta:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 42px rgba(2, 10, 22, 0.72),
+        0 0 36px rgba(93, 249, 255, 0.38),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .liquid-splash-cta:hover::before {
+      transform: translateX(125%);
+    }
+
+    /* ==================== SCREEN 2: CALENDAR BOARD (9:16 CONTAINER-LOCKED) ==================== */
     .board-utility-bar {
       width: 100%;
       max-width: 430px;
-      padding: 8px 12px 4px;
+      padding: 10px 12px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,9 +157,9 @@
       container-type: inline-size;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 12%, rgba(16, 72, 92, 0.38) 0%, transparent 45%),
-        radial-gradient(circle at 82% 76%, rgba(14, 62, 78, 0.34) 0%, transparent 50%),
-        linear-gradient(180deg, #040c14 0%, #06141e 50%, #030910 100%);
+        radial-gradient(circle at 22% 14%, rgba(15, 58, 128, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(8, 66, 84, 0.32) 0%, transparent 50%),
+        linear-gradient(180deg, #02060c 0%, #05111e 50%, #02060c 100%);
     }
 
     .board-header {
@@ -80,38 +172,97 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 1.2cqw;
-      box-sizing: border-box;
-      overflow: hidden;
+      gap: 1.1cqw;
       z-index: 20;
     }
 
     .board-title-main {
-      font-family: var(--font-display) !important;
-      font-weight: 400;
-      font-size: clamp(28px, 13.2cqw, 56px);
+      font-family: 'Sofia Sans Extra Condensed', 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(24px, 12.2cqw, 52px);
       line-height: 0.94;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
       color: #ffffff;
       text-transform: uppercase;
-      margin: 0.3cqw 0;
+      margin: 0.2cqw 0;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
+    .counter-bracket {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      color: #e4f8ff;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(93, 249, 255, 0.45);
+      background: rgba(4, 18, 28, 0.65);
+      border-radius: 4px;
+    }
+
+    /* Connecting Liquid Chrome Tail (adaptive emerald tint when Case 01 is opened) */
+    .chrome-tail-svg {
+      position: absolute;
+      top: 11.2%;
+      right: 0;
+      width: 68%;
+      height: auto;
+      pointer-events: none;
+      z-index: 14;
+    }
+
+    .tail-emerald-reflex {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    .board-stage.case-01-opened .tail-emerald-reflex {
+      opacity: 0.95;
+    }
+
+    /* Hotspots mapped precisely to board_bg.jpeg organic chrome shapes */
     .board-hotspot {
       position: absolute;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 1.4cqw 2.2cqw;
+      padding: 1.8cqw 2.4cqw;
       text-align: left;
       cursor: pointer;
-      border-radius: 16px;
+      border: none;
+      background: transparent;
       overflow: hidden;
-      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.3s ease;
+      transition: transform 0.2s ease, filter 0.25s ease;
       z-index: 10;
+    }
+
+    .board-hotspot:hover {
+      transform: scale(1.015);
+      z-index: 18;
+    }
+
+    /* Fallback wireframe when board_bg.jpeg is not yet loaded */
+    .board-fallback-mode .board-hotspot {
+      background: linear-gradient(145deg, rgba(12, 36, 64, 0.72) 0%, rgba(4, 12, 24, 0.88) 100%);
+      box-shadow: inset 0 0 0 1.5px rgba(186, 232, 255, 0.35);
+    }
+
+    /* Vivid Luminous Aurora Glow strictly clipped to organic polygon */
+    .hotspot-aurora {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 68% 60% at 38% 36%, rgba(24, 255, 138, 0.62) 0%, rgba(24, 255, 138, 0.18) 46%, transparent 74%),
+        radial-gradient(ellipse 62% 52% at 68% 22%, rgba(0, 229, 255, 0.56) 0%, rgba(0, 229, 255, 0.14) 48%, transparent 76%),
+        radial-gradient(ellipse 58% 42% at 55% 88%, rgba(217, 70, 239, 0.38) 0%, transparent 70%);
+    }
+
+    .board-hotspot.is-opened .hotspot-aurora {
+      opacity: 1;
     }
 
     .board-hotspot-inner {
@@ -122,75 +273,312 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      overflow: hidden;
+    }
+
+    .board-bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2cqw;
+      margin-bottom: 0.6cqw;
+      width: 100%;
+    }
+
+    .board-bubble-num {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: clamp(7.5px, 2.35cqw, 10.5px);
+      letter-spacing: 0.1em;
+      color: rgba(215, 245, 255, 0.72);
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .board-bubble-title {
-      font-family: var(--font-display) !important;
-      font-weight: 400;
-      color: #ffffff;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      line-height: 0.98;
-      max-width: 100%;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      word-break: break-word;
-    }
-
-    .board-bubble-title.is-single-line {
-      -webkit-line-clamp: 1;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    /* Small bubble compact opened badge */
-    .mini-done-badge {
-      position: absolute;
-      top: 6%;
-      right: 5%;
-      font-family: var(--font-mono) !important;
-      font-size: clamp(7px, 1.85cqw, 10px);
+      font-family: var(--font-display);
       font-weight: 500;
-      letter-spacing: 0.08em;
-      padding: 0.45cqw 1.1cqw;
-      border-radius: 3px;
-      color: #38f9a5;
-      background: rgba(4, 24, 26, 0.78);
-      border: 1px solid rgba(56, 249, 165, 0.65);
-      box-shadow: 0 0 12px rgba(56, 249, 165, 0.4);
-      pointer-events: none;
-      line-height: 1;
-      z-index: 15;
+      color: #f8fcff;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      line-height: 1.04;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
-    /* Fallback wireframe when board_bg.jpg is not yet loaded */
-<!-- ... existing code ... -->
-    /* Liquid Glass CTA inside Chrome Frame */
+    .board-bubble-title .title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* Real Case Photo Slide inside Plus Pager */
+    .case-photo-card {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 249, 165, 0.35);
+      background: rgba(2, 12, 8, 0.85);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .case-photo-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-photo-caption {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(214, 255, 236, 0.9);
+      border-top: 1px solid rgba(56, 249, 165, 0.2);
+      background: rgba(3, 18, 12, 0.9);
+    }
+
+    /* ==================== LASER NEON STAMP «ПОМОЩЬ ДОШЛА» (NO DARK BOX) ==================== */
+    .laser-stamp-lg {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5cqw 2.4cqw;
+      background: transparent;
+      pointer-events: none;
+      line-height: 1.04;
+    }
+
+    .laser-stamp-lg .st-cyan {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: #5df9ff;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 10px rgba(93, 249, 255, 0.9), 0 0 20px rgba(0, 229, 255, 0.45);
+    }
+
+    .laser-stamp-lg .st-pink {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: #ff5cc8;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 10px rgba(255, 92, 200, 0.9), 0 0 20px rgba(217, 70, 239, 0.45);
+    }
+
+    /* 4 crisp emerald-mint corner L-brackets */
+    .laser-corner {
+      position: absolute;
+      width: 2.1cqw;
+      height: 2.1cqw;
+      border-color: #38f9a5;
+      border-style: solid;
+      filter: drop-shadow(0 0 5px rgba(56, 249, 165, 0.95));
+    }
+    .laser-corner.tl { top: 0; left: 0; border-width: 1.8px 0 0 1.8px; }
+    .laser-corner.tr { top: 0; right: 0; border-width: 1.8px 1.8px 0 0; }
+    .laser-corner.bl { bottom: 0; left: 0; border-width: 0 0 1.8px 1.8px; }
+    .laser-corner.br { bottom: 0; right: 0; border-width: 0 1.8px 1.8px 0; }
+
+    /* 2 tiny pink side dashes */
+    .laser-dash {
+      position: absolute;
+      top: 50%;
+      width: 1.3cqw;
+      height: 1.6px;
+      background: #ff5cc8;
+      box-shadow: 0 0 6px rgba(255, 92, 200, 0.95);
+      transform: translateY(-50%);
+    }
+    .laser-dash.left { left: -1.8cqw; }
+    .laser-dash.right { right: -1.8cqw; }
+
+    /* Compact single-line laser stamp for smaller 7 cards (no background box) */
+    .laser-stamp-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45cqw;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .laser-stamp-mini .br {
+      color: #38f9a5;
+      text-shadow: 0 0 6px rgba(56, 249, 165, 0.9);
+    }
+    .laser-stamp-mini .w1 {
+      color: #5df9ff;
+      text-shadow: 0 0 8px rgba(93, 249, 255, 0.85);
+    }
+    .laser-stamp-mini .w2 {
+      color: #ff5cc8;
+      text-shadow: 0 0 8px rgba(255, 92, 200, 0.85);
+    }
+
+    /* ==================== SCREEN 3: CASE MODAL (DEEP JEWEL TONES + CHROME) ==================== */
+    .modal-chrome-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      padding: 1.5px;
+      background: linear-gradient(
+        135deg,
+        #e2e8f0 0%,
+        #334155 25%,
+        #ffffff 50%,
+        #475569 75%,
+        #cbd5e1 100%
+      );
+      box-shadow: 0 0 56px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #02060c;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(15, 58, 128, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 12% 48%, rgba(29, 36, 102, 0.35) 0%, transparent 52%),
+        radial-gradient(circle at 76% 86%, rgba(8, 66, 84, 0.32) 0%, transparent 50%),
+        linear-gradient(168deg, #02060c 0%, #040b18 50%, #02060c 100%);
+      transition: background 0.5s ease;
+    }
+
+    .modal-shell.is-plus-mode {
+      background-color: #020e09;
+      background-image:
+        radial-gradient(circle at 84% 12%, rgba(11, 88, 54, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 14% 50%, rgba(16, 118, 72, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 78% 86%, rgba(10, 82, 92, 0.32) 0%, transparent 50%),
+        linear-gradient(168deg, #020e09 0%, #041810 50%, #020e09 100%);
+    }
+
+    .modal-top-sheen {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, #cbd5e1 25%, #ffffff 50%, #cbd5e1 75%, transparent 100%);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .chrome-divider {
+      height: 1px;
+      width: 100%;
+      border: none;
+      margin: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.38) 22%, rgba(255, 255, 255, 0.72) 50%, rgba(148, 163, 184, 0.38) 78%, transparent 100%);
+    }
+
+    .jewel-card-minus {
+      background:
+        radial-gradient(circle at 90% 8%, rgba(15, 58, 128, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 12% 92%, rgba(8, 66, 84, 0.22) 0%, transparent 50%),
+        linear-gradient(160deg, rgba(2, 6, 12, 0.94) 0%, rgba(4, 11, 24, 0.86) 55%, rgba(2, 6, 12, 0.95) 100%);
+      border: 1px solid rgba(186, 214, 240, 0.22);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .jewel-card-plus {
+      background:
+        radial-gradient(circle at 88% 10%, rgba(16, 118, 72, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 12% 90%, rgba(10, 82, 92, 0.22) 0%, transparent 50%),
+        linear-gradient(160deg, rgba(2, 14, 9, 0.94) 0%, rgba(4, 24, 16, 0.86) 55%, rgba(2, 14, 9, 0.95) 100%);
+      border: 1px solid rgba(154, 238, 202, 0.26);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(210, 255, 236, 0.24);
+    }
+
+    /* Interactive 3D / 2.5D Visual Stage (~210px height) */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, rgba(15, 58, 128, 0.34) 0%, rgba(2, 6, 12, 0.92) 78%);
+      border: 1px solid rgba(148, 198, 235, 0.24);
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .modal-shell.is-plus-mode .hero-stage {
+      background: radial-gradient(circle at 50% 48%, rgba(16, 118, 72, 0.38) 0%, rgba(2, 14, 9, 0.92) 78%);
+      border-color: rgba(56, 249, 165, 0.35);
+    }
+
+    .hero-stage:active { cursor: grabbing; }
+
+    .tilt-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .tilt-card {
+      position: relative;
+      width: 82%;
+      height: 88%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+    }
+
+    .tilt-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+      pointer-events: none;
+    }
+
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      mix-blend-mode: screen;
+    }
+
+    /* Liquid Glass CTA inside btn_chrome.png exact 16:9 cutout */
     .btn-chrome-stage {
       position: relative;
       width: 100%;
-      padding: 10px 0;
-      overflow: visible;
+    }
+
+    .btn-chrome-stage.has-chrome-frame {
+      aspect-ratio: 16 / 9;
+      display: block;
     }
 
     .btn-chrome-frame-img {
       position: absolute;
-      left: -13%;
-      top: 50%;
-      width: 126%;
-      height: 220%;
-      transform: translateY(-50%) scale(1.28, 1.45);
-      transform-origin: center center;
-      object-fit: fill;
-      mix-blend-mode: screen;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       pointer-events: none;
       user-select: none;
       z-index: 20;
-      -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
-      mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
     }
 
     .liquid-glass-cta {
@@ -199,63 +587,246 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 16px 18px;
-      border-radius: 15px;
-      font-family: var(--font-body) !important;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-family: var(--font-body);
       font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.13em;
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(22, 146, 214, 0.58) 0%, rgba(59, 244, 251, 0.36) 50%, rgba(14, 92, 158, 0.68) 100%);
-      border: 1.5px solid rgba(205, 244, 255, 0.82);
+      background: linear-gradient(135deg, rgba(22, 146, 214, 0.66) 0%, rgba(93, 249, 255, 0.38) 50%, rgba(14, 92, 158, 0.76) 100%);
+      border: 1.5px solid rgba(205, 244, 255, 0.85);
       box-shadow:
         inset 0 2px 4px rgba(255, 255, 255, 0.78),
         inset 0 -4px 12px rgba(6, 48, 86, 0.75),
-        0 0 28px rgba(59, 244, 251, 0.4),
-        0 12px 26px rgba(0, 0, 0, 0.62);
+        0 0 26px rgba(93, 249, 255, 0.42),
+        0 10px 24px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.18s ease, filter 0.2s ease;
     }
-<!-- ... existing code ... -->
-    <!-- ==================== SCREEN 2: CALENDAR BOARD ==================== -->
-    <section id="screenBoard" class="hidden screen-enter relative min-h-[100dvh] w-full flex flex-col justify-start items-center bg-[#030a10] pb-4">
-      <!-- Non-overlapping top utility bar outside 9:16 board -->
+
+    .btn-chrome-stage.has-chrome-frame .liquid-glass-cta {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      top: 32.5%;
+      bottom: 32.5%;
+      width: auto;
+      height: auto;
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: clamp(9.5px, 2.75vw, 11.5px);
+      z-index: 10;
+    }
+
+    .liquid-glass-cta:hover { filter: brightness(1.12); }
+    .liquid-glass-cta:active { transform: scale(0.985); }
+
+    /* Pagination Dots */
+    .pager-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.25s ease;
+    }
+    .pager-dot.active-minus {
+      width: 16px;
+      background: #5df9ff;
+      box-shadow: 0 0 8px rgba(93, 249, 255, 0.8);
+    }
+    .pager-dot.active-plus {
+      width: 16px;
+      background: #38f9a5;
+      box-shadow: 0 0 8px rgba(56, 249, 165, 0.8);
+    }
+
+    .case-prose p + p { margin-top: 10px; }
+    .case-prose strong { color: #ffffff; font-weight: 600; }
+    .case-prose ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      list-style: disc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 210, 232, 0.24); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SCREEN 1: SPLASH («ЗА ПРЕДЕЛАМИ КАПИТОЛИЯ») ==================== -->
+    <section id="screenSplash" class="screen-enter splash-bg relative min-h-[100dvh] w-full flex flex-col justify-between px-5 py-6">
+      <header class="relative z-10 text-center">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono-tech text-[9.5px] tracking-[0.14em] uppercase text-sky-100/85">
+            БФ «ПОМОЩЬ» • ПРОЕКТ «БОЛЬШАЯ ПОМОЩЬ»
+          </span>
+          <button id="btnSplashAssets" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase px-2.5 py-1 rounded border border-cyan-300/35 bg-[#04121c]/75 text-cyan-100 hover:text-white">
+            [ АССЕТЫ ]
+          </button>
+        </div>
+
+        <h1 class="leading-[0.94] uppercase tracking-[0.01em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.68)]">
+          <span class="block font-display text-[46px] text-white">СПОЙЛЕРЫ 2026:</span>
+          <span class="block font-editorial italic font-bold text-[33px] text-cyan-100/95 mt-1">ЗА ПРЕДЕЛАМИ КАПИТОЛИЯ</span>
+        </h1>
+      </header>
+
+      <!-- Two Tilted Glassmorphic Comment Cards -->
+      <div class="relative z-10 flex flex-col gap-4 my-auto py-5">
+        <article class="comment-glass p-4 w-[90%] self-start -rotate-[0.8deg]">
+          <div class="flex items-center gap-2.5 mb-2 text-xs text-slate-200/80">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-sky-500 to-teal-900 border border-white/35 grid place-items-center font-mono-tech text-[10px] font-bold text-white shrink-0">
+              МС
+            </div>
+            <span class="font-mono-tech text-[11px]">@медузасухопутка • 7 дн. назад</span>
+          </div>
+          <p class="text-[13.5px] leading-[1.48] text-slate-50">
+            В моём родном посёлке закрылся единственный роддом. До ближайшего города 115 км. Скорые — это советские буханки. Последние врачи это бабушки старой закалки с трясущимися руками. Москва, ты в своём уме?
+          </p>
+          <div class="mt-2.5 font-mono-tech text-[11px] text-sky-100/80">👍 956</div>
+        </article>
+
+        <article class="comment-glass p-4 w-[90%] self-end rotate-[0.8deg]">
+          <div class="flex items-center gap-2.5 mb-2 text-xs text-slate-200/80">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-500 to-slate-900 border border-white/35 grid place-items-center font-mono-tech text-[10px] font-bold text-white shrink-0">
+              ЕЧ
+            </div>
+            <span class="font-mono-tech text-[11px]">@ЕРИК_чертов • 9 дн. назад</span>
+          </div>
+          <p class="text-[13.5px] leading-[1.48] text-slate-50">
+            Пока деньги из бюджета идут на украшения Москвы на новый год то в регионах даже поликлиники не могут отремонтировать
+          </p>
+          <div class="mt-2.5 font-mono-tech text-[11px] text-sky-100/80">👍 720</div>
+        </article>
+      </div>
+
+      <div class="relative z-10 pt-2">
+        <button id="btnEnterBoard" type="button" class="liquid-splash-cta flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <div class="font-display text-[22px] tracking-[0.04em] uppercase leading-none text-white">ВЫЙТИ ЗА МКАД</div>
+            <div class="text-[12.5px] text-cyan-100/85 mt-1">Добро пожаловать в дистрикт...</div>
+          </div>
+          <span class="text-2xl text-white pl-3">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: CALENDAR BOARD (9:16 CONTAINER-LOCKED) ==================== -->
+    <section id="screenBoard" class="hidden screen-enter relative min-h-[100dvh] w-full flex flex-col justify-start items-center bg-[#02060c] pb-6">
       <div class="board-utility-bar">
-        <button id="btnBackToSplash" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1 rounded border border-sky-200/25 bg-[#041018]/75 text-sky-100/80">
+        <button id="btnBackToSplash" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1.5 rounded border border-sky-200/25 bg-[#041018]/80 text-sky-100/85">
           ← МКАД
         </button>
         <div class="flex items-center gap-1.5">
-          <button id="btnResetProgress" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-slate-300/75 hover:text-cyan-200 transition-colors px-2.5 py-1 rounded border border-white/15 bg-[#041018]/70">
+          <button id="btnResetProgress" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-slate-300/80 hover:text-cyan-200 transition-colors px-2.5 py-1.5 rounded border border-white/15 bg-[#041018]/75">
             СБРОСИТЬ
           </button>
-          <button id="btnBoardAssets" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1 rounded border border-cyan-300/35 bg-[#04121c]/80 text-cyan-100/95">
+          <button id="btnBoardAssets" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase hover:text-white transition-colors px-2.5 py-1.5 rounded border border-cyan-300/35 bg-[#04121c]/85 text-cyan-100">
             [ АССЕТЫ ]
           </button>
         </div>
       </div>
 
       <div id="boardStage" class="board-stage board-fallback-mode">
-        <!-- Exact board_bg.jpg (9:16) -->
-        <img id="imgBoardBg" src="./assets/board_bg.jpg" alt="" class="hidden absolute inset-0 w-full h-full object-fill z-0 select-none pointer-events-none" />
+        <!-- Board background image (auto-resolved via smart extension loader) -->
+        <img id="imgBoardBg" alt="" class="hidden absolute inset-0 w-full h-full object-fill z-0 select-none pointer-events-none" />
 
-        <!-- Dedicated Non-Overlapping Header Zone (strictly top 0-21% of 9:16 stage) -->
+        <!-- Multi-Layered Metallic 3D Liquid Chrome Tail SVG (blends naturally into Case 01) -->
+        <svg viewBox="0 0 430 185" class="chrome-tail-svg" fill="none" aria-hidden="true">
+          <defs>
+            <filter id="tailDropShadow" x="-15%" y="-15%" width="135%" height="145%">
+              <feDropShadow dx="-2" dy="6" stdDeviation="5" flood-color="#010409" flood-opacity="0.88" />
+            </filter>
+            <!-- Smooth linear alpha fade at lower-left tip entering Case 01 -->
+            <linearGradient id="tailFadeMaskGrad" x1="100%" y1="0%" x2="12%" y2="95%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="68%" stop-color="#ffffff" stop-opacity="0.96" />
+              <stop offset="88%" stop-color="#ffffff" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <mask id="tailTipFadeMask">
+              <rect x="0" y="0" width="430" height="185" fill="url(#tailFadeMaskGrad)" />
+            </mask>
+
+            <linearGradient id="chromeBodyGrad" x1="100%" y1="0%" x2="8%" y2="95%">
+              <stop offset="0%" stop-color="#f8fcff" />
+              <stop offset="18%" stop-color="#52677a" />
+              <stop offset="36%" stop-color="#0c131d" />
+              <stop offset="54%" stop-color="#e2eef8" />
+              <stop offset="72%" stop-color="#1e2d3b" />
+              <stop offset="90%" stop-color="#7cf7ff" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#0c131d" stop-opacity="0.1" />
+            </linearGradient>
+
+            <linearGradient id="chromeIridescentRim" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7cf7ff" stop-opacity="0.9" />
+              <stop offset="42%" stop-color="#f0abfc" stop-opacity="0.7" />
+              <stop offset="76%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#7cf7ff" stop-opacity="0.55" />
+            </linearGradient>
+
+            <linearGradient id="chromeSpecularRidge" x1="100%" y1="5%" x2="15%" y2="92%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+              <stop offset="45%" stop-color="#e8f7ff" stop-opacity="0.88" />
+              <stop offset="80%" stop-color="#7cf7ff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#7cf7ff" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- Adaptive emerald/cyan reflection when Case 01 is opened -->
+            <linearGradient id="tailEmeraldGrad" x1="10%" y1="95%" x2="72%" y2="25%">
+              <stop offset="0%" stop-color="#38f9a5" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#5df9ff" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#38f9a5" stop-opacity="0" />
+            </linearGradient>
+
+            <radialGradient id="chromeDrop" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="30%" stop-color="#b8d8ee" />
+              <stop offset="65%" stop-color="#0c131d" />
+              <stop offset="90%" stop-color="#7cf7ff" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#060b12" />
+            </radialGradient>
+          </defs>
+
+          <g filter="url(#tailDropShadow)" mask="url(#tailTipFadeMask)">
+            <!-- Outer iridescent chrome rim -->
+            <path d="M430,8 C388,36 332,34 274,39 C216,44 176,78 142,118 C120,144 96,162 64,174 C94,152 118,124 146,84 C180,38 232,20 302,22 C356,24 398,14 430,0 Z" fill="url(#chromeIridescentRim)" opacity="0.92" />
+            <!-- Main obsidian-steel liquid chrome body -->
+            <path d="M430,11 C389,37 334,36 276,41 C219,46 180,80 146,119 C125,143 102,158 72,170 C101,148 124,122 151,85 C184,41 235,23 303,25 C356,27 397,17 430,3 Z" fill="url(#chromeBodyGrad)" />
+            <!-- Deep graphite core -->
+            <path d="M424,10 C384,32 332,33 276,37 C224,41 187,72 156,108 C140,126 122,142 100,154 C124,134 142,111 164,82 C194,43 242,27 306,29 C354,30 392,22 424,10 Z" fill="#0c131d" opacity="0.62" />
+            <!-- Pure white specular highlight ridge -->
+            <path d="M426,6 C386,25 336,27 284,29 C232,31 190,54 156,96 C137,120 116,141 88,158" stroke="url(#chromeSpecularRidge)" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Adaptive emerald/cyan reflection on lower tip when Case 01 is opened -->
+            <path class="tail-emerald-reflex" d="M265,42 C214,48 178,80 146,119 C125,143 102,158 72,170 C101,148 124,122 151,85 C180,46 218,30 265,27 Z" fill="url(#tailEmeraldGrad)" style="mix-blend-mode: screen;" />
+            <!-- Glossy chrome droplets -->
+            <circle cx="338" cy="14" r="4.5" fill="url(#chromeDrop)" />
+            <circle cx="364" cy="7" r="2.7" fill="url(#chromeDrop)" />
+          </g>
+        </svg>
+
+        <!-- Top Header Zone (strictly top 0%–21%) -->
         <header class="board-header">
           <div class="flex items-center justify-between gap-2 min-w-0">
-            <span class="font-mono-tech uppercase truncate" style="font-size: clamp(8px, 2.75cqw, 12px); letter-spacing: 0.12em; color: rgba(215, 240, 245, 0.82);">
+            <span class="font-mono-tech uppercase truncate" style="font-size: clamp(8px, 2.75cqw, 12px); letter-spacing: 0.14em; color: rgba(215, 240, 245, 0.85);">
               БФ «ПОМОЩЬ» • ДАЙДЖЕСТ 2026
             </span>
           </div>
 
-          <!-- Row 2: Giant Anton Title -->
           <h2 class="board-title-main select-none">
             СПОЙЛЕРЫ 2026
           </h2>
 
-          <!-- Row 3: Counter Badge -->
           <div class="flex items-center justify-between gap-2">
             <div id="boardCounter" class="counter-bracket whitespace-nowrap" style="font-size: clamp(8.5px, 2.75cqw, 12px); padding: 0.7cqw 2.2cqw;">
               [ ОТКРЫТО: 0 / 9 ]
@@ -263,58 +834,645 @@
           </div>
         </header>
 
-        <!-- 9 Precisely Positioned Hotspots over board_bg.jpg organic chrome shapes -->
+        <!-- 9 Precisely Mapped Organic Hotspots -->
         <div id="hotspotsLayer" class="absolute inset-0 z-10"></div>
       </div>
     </section>
 
-    <!-- ==================== SCREEN 3: CASE MODAL ==================== -->
-<!-- ... existing code ... -->
-          <!-- STATE 1 FOOTER: Хватит депрессовать + Wide Chrome-Framed CTA -->
-          <div id="minusFooter" class="px-4 flex flex-col items-center">
-            <p class="font-mono-tech text-[11px] tracking-[0.18em] text-cyan-100/75 uppercase mb-3">
-              Хватит депрессовать
-            </p>
-            <div class="btn-chrome-stage">
-              <!-- Full-bleed melting liquid-chrome PNG overlay around the button -->
-              <img id="imgBtnChrome" src="./assets/btn_chrome.png" alt="" aria-hidden="true" class="hidden btn-chrome-frame-img" />
-              <button id="btnAcceptHelp" type="button" class="liquid-glass-cta relative z-10">
-                ПРИНЯТЬ БОЛЬШУЮ ПОМОЩЬ
-              </button>
+    <!-- ==================== SCREEN 3: CASE MODAL (DEEP JEWEL TONES + CHROME) ==================== -->
+    <section id="screenModal" class="hidden fixed inset-0 z-50 flex justify-center bg-black/85 backdrop-blur-md">
+      <div class="modal-chrome-frame">
+        <div id="modalShell" class="modal-shell flex flex-col overflow-y-auto">
+          <div class="modal-top-sheen"></div>
+
+          <!-- Top Modal Bar -->
+          <div class="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#02060c]/88 backdrop-blur-md">
+            <button id="btnModalBack" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-sky-100/85 hover:text-white">
+              ← К КАЛЕНДАРЮ
+            </button>
+            <span id="modalCounter" class="font-mono-tech text-[10px] tracking-[0.14em] text-cyan-200/85">[ 01 / 09 ]</span>
+            <button id="btnModalClose" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-sky-100/85 hover:text-white">
+              [ ✕ ]
+            </button>
+          </div>
+          <hr class="chrome-divider" />
+
+          <div class="flex-1 flex flex-col px-4 pt-3.5 pb-6 gap-3.5">
+            <!-- Case Header -->
+            <header>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="modalTag" class="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-cyan-300/90"></span>
+                <span id="modalPlusStamp" class="hidden laser-stamp-mini text-[9.5px]">
+                  <span class="br">[</span><span class="w1">ПОМОЩЬ</span><span class="w2">ДОШЛА</span><span class="br">]</span>
+                </span>
+              </div>
+              <h2 class="leading-[0.98] uppercase">
+                <span id="modalNum" class="font-editorial italic text-[28px] text-cyan-200/60 mr-1.5">01</span>
+                <span id="modalTitle" class="font-editorial font-bold text-[28px] text-white tracking-[0.015em]"></span>
+              </h2>
+            </header>
+
+            <!-- Interactive 3D / 2.5D Visual Stage -->
+            <div id="heroStage" class="hero-stage">
+              <canvas id="threeCanvas" class="w-full h-full block"></canvas>
+
+              <!-- 2.5D PNG Tilt Stage -->
+              <div id="tiltStage" class="tilt-stage hidden">
+                <div id="tiltCard" class="tilt-card">
+                  <img id="tiltImg" src="" alt="" class="tilt-img" />
+                </div>
+                <div id="tiltSheen" class="tilt-sheen"></div>
+              </div>
+
+              <!-- Missing PNG Placeholder -->
+              <div id="pngMissingHint" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center gap-3 z-10">
+                <div class="font-mono-tech text-[11px] text-cyan-100/85" id="pngMissingText">
+                  PNG-объект ещё не загружен
+                </div>
+                <button id="btnQuickOpenAssets" type="button" class="font-mono-tech text-[10px] tracking-[0.12em] uppercase px-3.5 py-2 rounded-lg border border-cyan-300/45 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30">
+                  Загрузить PNG в [ АССЕТЫ ]
+                </button>
+              </div>
+
+              <div class="absolute bottom-2 right-2.5 font-mono-tech text-[8.5px] tracking-[0.12em] uppercase text-cyan-100/55 pointer-events-none">
+                [ ПОКРУТИ ОБЪЕКТ ↻ ]
+              </div>
+            </div>
+
+            <!-- STATE 1: MINUS VIEW -->
+            <div id="minusView" class="flex flex-col gap-3">
+              <div class="jewel-card-minus rounded-2xl p-4">
+                <div class="inline-flex items-center gap-1.5 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase text-rose-300 bg-rose-500/15 border border-rose-400/35 px-2.5 py-0.5 rounded mb-2.5">
+                  ✦ МИНУС // РЕАЛЬНОСТЬ
+                </div>
+
+                <h3 id="minusSubhead" class="hidden font-editorial font-bold text-[20px] leading-[1.16] text-white mb-2"></h3>
+
+                <div id="minusPageBadge" class="hidden inline-block font-mono-tech text-[9.5px] tracking-[0.1em] uppercase text-cyan-200 bg-cyan-400/10 border border-cyan-300/30 px-2 py-0.5 rounded mb-2"></div>
+
+                <div id="minusBody" class="case-prose text-[14px] leading-[1.56] text-slate-100/95"></div>
+
+                <!-- Compact Pagination (EVERY CASE) -->
+                <div id="minusPager" class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                  <button id="btnMinusPrev" type="button" class="font-mono-tech text-[10.5px] px-3 py-1.5 rounded-full border border-white/25 bg-white/5 text-white disabled:opacity-30">
+                    ← Назад
+                  </button>
+                  <div class="flex flex-col items-center gap-1">
+                    <div id="minusDots" class="flex items-center gap-1.5"></div>
+                    <span id="minusPageIndicator" class="font-mono-tech text-[10px] text-slate-300">1 / 2</span>
+                  </div>
+                  <button id="btnMinusNext" type="button" class="font-mono-tech text-[10.5px] px-3 py-1.5 rounded-full border border-white/25 bg-white/5 text-white disabled:opacity-30">
+                    Дальше →
+                  </button>
+                </div>
+              </div>
+
+              <hr class="chrome-divider" />
+
+              <!-- Minus Footer: Liquid Glass CTA inside btn_chrome.png -->
+              <div class="flex flex-col items-center">
+                <p class="font-mono-tech text-[10.5px] tracking-[0.18em] text-cyan-100/80 uppercase mb-1.5">
+                  Хватит депрессовать
+                </p>
+                <div id="btnChromeStage" class="btn-chrome-stage">
+                  <img id="imgBtnChrome" alt="" aria-hidden="true" class="hidden btn-chrome-frame-img" />
+                  <button id="btnAcceptHelp" type="button" class="liquid-glass-cta">
+                    ПРИНЯТЬ БОЛЬШУЮ ПОМОЩЬ
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STATE 2: PLUS VIEW -->
+            <div id="plusView" class="hidden flex flex-col gap-3">
+              <div class="jewel-card-plus rounded-2xl p-4">
+                <div class="inline-flex items-center gap-1.5 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase text-emerald-200 bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 rounded mb-2.5">
+                  ✦ ПЛЮС // БОЛЬШАЯ ПОМОЩЬ
+                </div>
+
+                <h3 id="plusSubhead" class="hidden font-editorial font-bold text-[20px] leading-[1.16] text-white mb-2"></h3>
+
+                <div id="plusBody" class="case-prose text-[14px] leading-[1.56] text-emerald-50/95"></div>
+
+                <!-- Compact Pagination (EVERY CASE) -->
+                <div id="plusPager" class="mt-4 pt-3 border-t border-emerald-200/15 flex items-center justify-between gap-2">
+                  <button id="btnPlusPrev" type="button" class="font-mono-tech text-[10.5px] px-3 py-1.5 rounded-full border border-emerald-300/30 bg-emerald-500/10 text-emerald-50 disabled:opacity-30">
+                    ← Назад
+                  </button>
+                  <div class="flex flex-col items-center gap-1">
+                    <div id="plusDots" class="flex items-center gap-1.5"></div>
+                    <span id="plusPageIndicator" class="font-mono-tech text-[10px] text-emerald-200/85">1 / 2</span>
+                  </div>
+                  <button id="btnPlusNext" type="button" class="font-mono-tech text-[10.5px] px-3 py-1.5 rounded-full border border-emerald-300/30 bg-emerald-500/10 text-emerald-50 disabled:opacity-30">
+                    Дальше →
+                  </button>
+                </div>
+              </div>
+
+              <hr class="chrome-divider" />
+
+              <!-- Plus Footer -->
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button id="btnBackToMinus" type="button" class="font-mono-tech text-[10.5px] tracking-[0.1em] uppercase px-3 py-2.5 rounded-xl border border-white/20 bg-white/5 text-slate-200 hover:text-white">
+                  ← К МИНУСУ
+                </button>
+                <span id="plusFooterIndex" class="font-mono-tech text-[10px] tracking-[0.1em] text-emerald-200/75">Кейс 01 / 09</span>
+                <button id="btnNextCase" type="button" class="font-mono-tech text-[10.5px] tracking-[0.1em] uppercase px-3.5 py-2.5 rounded-xl border border-emerald-300/50 bg-emerald-500/25 text-white hover:bg-emerald-500/35">
+                  Следующий →
+                </button>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- STATE 2 FOOTER: ← К МИНУСУ | 0(X+1) → -->
-<!-- ... existing code ... -->
+    <!-- ==================== ASSET DRAWER ([ АССЕТЫ ]) ==================== -->
+    <div id="assetDrawer" class="hidden fixed inset-0 z-[70] flex justify-end bg-black/75 backdrop-blur-sm">
+      <div class="w-full max-w-[390px] h-[100dvh] bg-[#04101a] border-l border-cyan-300/25 flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3.5 border-b border-white/10">
+          <div>
+            <div class="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-cyan-200">[ ЗАГРУЗЧИК АССЕТОВ ]</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Локальные файлы мгновенно обновляют интерфейс</div>
+          </div>
+          <button id="btnCloseDrawer" type="button" class="font-mono-tech text-[11px] px-2.5 py-1 rounded border border-white/20 text-slate-200 hover:text-white">
+            [ ✕ ]
+          </button>
+        </div>
+        <div id="assetList" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
     // =========================================================================
-    // 7. SCREEN 2: BOARD RENDERING + AUTO-FIT TEXT
+    // 1. ALL 9 CASES — VERBATIM TEXTS + ORGANIC CLIP-PATH + EXACT LAYOUT
     // =========================================================================
-    function fitBoardTitles() {
-      const titles = hotspotsLayer.querySelectorAll('.board-bubble-title');
-      titles.forEach((el) => {
-        const host = el.closest('.board-hotspot');
-        if (!host) return;
-        const basePx = parseFloat(el.dataset.basePx || '16');
-        let currentPx = basePx;
-        el.style.fontSize = `${currentPx}px`;
+    const CASES = [
+      {
+        id: '01',
+        tag: 'МОСКВА • НМИЦ ИМ. Н. Н. БЛОХИНА',
+        title: 'ПРОБИРКА ШРЁДИНГЕРА',
+        boardLines: ['ПРОБИРКА', 'ШРЁДИНГЕРА'],
+        visualType: '3d',
+        model: 'tube',
+        hotspot: {
+          top: '23%', left: '5%', width: '55%', height: '19%',
+          clipPath: 'polygon(0% 24%, 46% 22%, 58% 2%, 98% 2%, 98% 72%, 88% 88%, 55% 88%, 35% 96%, 12% 84%, 0% 82%)'
+        },
+        boardStyle: { isLarge: true, titleSize: '5.1cqw', maxWidth: '56%' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>В 2026 году российские лаборатории упёрлись сразу в две стены. По данным опроса OpenBio, <strong>86% научных команд</strong> пострадали от нехватки реагентов и оборудования — от сдвига сроков экспериментов до срыва грантов. Для <strong>70,6%</strong> опрошенных одной из главных проблем остаются сроки поставок, а больше половины (<strong>52,9%</strong>) отмечают дефицит реактивов высокой чистоты.</p>`
+          },
+          {
+            body: `<p>Параллельно системные деньги тоже штормит: в ноябре профсоюз работников РАН забил тревогу из-за планового сокращения бюджета Российского научного фонда почти на <strong>10%</strong> (на <strong>3,76 млрд ₽</strong> ежегодно), а запуск Национальной базы генетической информации отложили на 2027 год. В такой реальности даже одна быстрая закупка расходников решает, пойдёт ли исследование дальше или встанет на паузу.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>В НИИ детской онкологии и гематологии изучают редкие генетические болезни кожи (генодерматозы) и пытаются доказать их связь с высоким риском рака у детей. Чтобы разобраться в этом на уровне генов, учёным нужны были реагенты для расшифровки ДНК.</p>`
+          },
+          {
+            body: `<p>Фонд купил этот набор за <strong>227 747,23 ₽</strong>. Деньги скромные, но отдача может быть масштабной. Для детей это шанс на раннюю диагностику в будущем. Для фонда это вход в научную повестку федерального уровня, на который совсем иначе смотрят и грантодатели, и корпоративные партнёры.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '01_photo',
+            caption: 'Проточная ячейка Illumina для исследований в лаборатории НМИЦ им. Н. Н. Блохина.'
+          }
+        ]
+      },
+      {
+        id: '02',
+        tag: 'ВОЛОГДА • ВОДКБ',
+        title: 'ОДИН ЗА ВСЕХ',
+        boardLines: ['ОДИН ЗА ВСЕХ'],
+        visualType: '3d',
+        model: 'monitor',
+        hotspot: {
+          top: '24.5%', left: '64.5%', width: '30.5%', height: '12%',
+          clipPath: 'polygon(4% 4%, 56% 4%, 72% 22%, 98% 26%, 96% 74%, 64% 96%, 12% 84%, 2% 62%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.6cqw', miniStampSize: '1.5cqw' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>В 2026 году региональные больницы зажало с двух сторон. В одной только Вологодской области всё ещё не хватает <strong>больше 1 000 медиков</strong>, а в паллиативной помощи эксперты ждут нового дефицита врачей — с 2027 года для них ужесточают правила обучения.</p>`
+          },
+          {
+            body: `<p>Содержать и обновлять технику тоже всё дороже: по данным исследования Okdesk («Медвестник»), с ростом цен на обслуживание столкнулись <strong>больше 90% больниц</strong>. Когда рук в отделении критически мало, врачи и медсёстры просто физически не могут стоять у каждой кровати 24/7.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>В отделении паллиативной помощи Вологодской областной детской клинической больницы мы внедрили центральную станцию мониторинга <strong>BeneVision за 830 000 ₽</strong>. Она объединила прикроватные мониторы в единую сеть на посту — теперь врачи и медсёстры видят жизненные показатели сразу всех детей на одном экране в реальном времени.</p>`
+          },
+          {
+            body: `<p>По-человечески это значит простую вещь: если состояние ребёнка резко изменится, система подаст сигнал мгновенно, а медперсонал тратит силы на помощь, а не на бесконечные обходы палат. Для фонда это важный качественный шаг. Впервые вместо разрозненных приборов мы профинансировали целую программно-диагностическую систему — такой кейс переводит «Большую помощь» в лигу системных проектов, куда гораздо охотнее приходят крупные доноры и корпоративные партнёры.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '02_photo',
+            caption: 'Рабочее место врача за центральной станцией мониторинга BeneVision в ВОДКБ.'
+          }
+        ]
+      },
+      {
+        id: '03',
+        tag: 'ЯРОСЛАВЛЬ • ЦГБ',
+        title: 'РЕТРО-МЕДИЦИНА',
+        boardLines: ['РЕТРО-МЕДИЦИНА'],
+        visualType: 'png',
+        hotspot: {
+          top: '45%', left: '5%', width: '52%', height: '9.5%',
+          clipPath: 'polygon(2% 10%, 34% 8%, 54% 22%, 78% 10%, 98% 12%, 98% 72%, 66% 92%, 2% 90%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '4.35cqw', miniStampSize: '1.75cqw' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>Региональные клиники работают на изношенном парке: по данным Минздрава РФ (опубликованы в ноябре 2025 года по итогам 2024-го), <strong>24,8% медоборудования</strong> в госклиниках служит больше десяти лет и требует замены.</p>`
+          },
+          {
+            body: `<p>При этом свободных денег на обновление у субъектов становится меньше. По данным Счётной палаты РФ («Медвестник», сентябрь 2026 года), в первом полугодии 2026 года расходы регионов на здравоохранение снизились на <strong>5,8%</strong> — сразу в <strong>42 субъектах</strong>. Крупные госзакупки тянутся годами, а базовые приборы, которые нужны врачам на каждой смене, изнашиваются здесь и сейчас.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>В январе 2026 года мы оснастили Центральную городскую больницу Ярославля. За <strong>250 000 ₽</strong> фонд передал <strong>22 единицы техники и расходников</strong>: монитор пациента, дозаторы, тонометры, бесконтактные термометры и детские манжеты.</p>`
+          },
+          {
+            body: `<p>Это рабочие «лошадки», на которых каждый день держатся обычный приём и стационар. Врачи получили надёжные инструменты под рукой, а фонд открыл новый регион на карте «Большой помощи». За скромную сумму мы закрыли 22 конкретные потребности и получили понятный, осязаемый кейс для будущих корпоративных партнёров.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '03_photo',
+            caption: 'Новое оборудование из поставки на 22 прибора уже в работе в ЦГБ Ярославля.'
+          }
+        ]
+      },
+      {
+        id: '04',
+        tag: 'ВОДКБ × КЛИНИКА РОШАЛЯ',
+        title: 'ЗАПИСКИ ЮНОГО ВРАЧА: 2026',
+        boardLines: ['ЗАПИСКИ', 'ЮНОГО ВРАЧА:', '2026'],
+        visualType: 'png',
+        hotspot: {
+          top: '38.5%', left: '62%', width: '32.5%', height: '20%',
+          clipPath: 'polygon(14% 6%, 60% 4%, 96% 24%, 96% 78%, 68% 96%, 20% 90%, 6% 60%, 10% 30%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.45cqw', paddingLeft: '3.6cqw', paddingRight: '3.4cqw', miniStampSize: '1.25cqw' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>С 1 марта 2026 года для медиков ограничили дистанционное повышение квалификации — закон <strong>№ 28-ФЗ</strong> вернул многим программам обязательную очную часть. По данным опроса, который «Медвестник» опубликовал в ноябре, <strong>90% врачей</strong> заявили, что учиться стало сложнее: почти половине приходится ездить в другие города, а <strong>37%</strong> оплачивают курсы из своего кармана. С весны <strong>65% медиков</strong> хотя бы раз откладывали повышение квалификации.</p>`
+          },
+          {
+            body: `<p>При этом система и без того работает на износ: по оценке Минздрава РФ (февраль 2025 года), стране не хватает почти <strong>23,3 тыс. врачей</strong> и <strong>63,5 тыс. человек</strong> среднего медперсонала, а в 2026 году в правительстве подтверждали, что дефицит сохраняется. У региональных больниц на очные стажировки часто не хватает бюджета — вплоть до того, что современный аппарат уже стоит в отделении, а обучать врачей работе на нём не на что.</p>`
+          }
+        ],
+        plusSubhead: '200 000 ₽, чтобы лазер в операционной заработал',
+        plusPages: [
+          {
+            body: `<p>ВОДКБ сама приобрела медицинский лазер, но оплатить очную подготовку детских хирургов не смогла — бесплатных аналогов такого курса с практикой в системе НМО нет. За <strong>200 000 ₽</strong> фонд оплатил двум врачам <strong>72 часа очного обучения</strong> с практической стажировкой в московской Клинике доктора Рошаля.</p>`
+          },
+          {
+            body: `<p>Для детей в Вологде это высокая точность при операциях, меньше травм, ниже риск инфекций, более аккуратные рубцы и более короткое пребывание в стационаре. Для фонда это выгодное вложение вдолгую: мы снова поддержали ВОДКБ — теперь уже обучением команды — и помогли включить уже купленный аппарат в реальную работу на годы вперёд.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '04_photo',
+            caption: 'Практическая стажировка детских хирургов ВОДКБ по работе с медицинским лазером.'
+          }
+        ]
+      },
+      {
+        id: '05',
+        tag: 'САНКТ-ПЕТЕРБУРГ • ДГБ № 1',
+        title: 'ИМПОРТОЗАМЕЩЕНИЕ: МОЛОЧНАЯ ВЕРСИЯ',
+        boardLines: ['ИМПОРТОЗАМЕЩЕНИЕ:', 'МОЛОЧНАЯ ВЕРСИЯ'],
+        visualType: '3d',
+        model: 'bottle',
+        hotspot: {
+          top: '58%', left: '5%', width: '49%', height: '13.5%',
+          clipPath: 'polygon(2% 6%, 46% 6%, 64% 18%, 96% 8%, 94% 58%, 68% 92%, 18% 94%, 2% 76%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.15cqw', miniStampSize: '1.5cqw' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>По итогам 2025 года недоношенными в России родились <strong>5,6% детей</strong>, а около <strong>150 малышей</strong> появились на свет с массой меньше 400 граммов. Таким детям нужны специальные стеклянные бутылочки с мягкими сосками — они выдерживают постоянное кипячение и <strong>обработку в автоклаве</strong>.</p>`
+          },
+          {
+            body: `<p>Вот только в закупках тупик. По словам поставщиков, привычные больничные бутылочки перестали производить: ДГБ № 1 оставалась чуть ли не единственной клиникой, которая их заказывала, и держать выпуск ради одного покупателя стало невыгодно. Рабочая замена есть и продолжает выпускаться — японские бутылочки Pigeon, вот только госбольницам всё сложнее закупать импорт на фоне правил нацрежима (Постановление № 1875). Сверху давит экономия: по опросу «Медвестника» и «Доктора на работе» (октябрь 2026 года), <strong>75,6% врачей</strong> видят снижение расходов на медицину в своём регионе или больнице, а <strong>67,4%</strong> из них считают, что экономия идёт на всём, включая расходники.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>Когда малыш рождается раньше срока, он весит иногда меньше пачки сахара — и даже первое кормление даётся ему с огромным трудом. Пока мы все думаем о подарках и оливье, в отделениях ДГБ № 1 такие крохи каждый день борются за каждый грамм веса. А привычные больничные бутылочки для них просто перестали выпускать.</p><p>Такие дети не могут подождать, пока пройдут новогодние праздники или сработают госзакупки. Им нужно есть каждый день — маленькими глотками, из удобных бутылочек, которые помогают экономить силы на жизнь и рост.</p>`
+          },
+          {
+            body: `<p>В декабре мы экстренно включились в этот запрос и уже 24 декабря привезли в больницу <strong>200 специальных бутылочек Pigeon</strong>. В крупных детских магазинах одна такая стоит около 1 290 ₽ (вся партия вышла бы примерно в 258 000 ₽), а на маркетплейсах цены без скидок доходят до 2 799 ₽. Мы быстро вышли напрямую на официального дистрибьютора и закрыли всю срочную поставку за <strong>118 304 ₽</strong> с доставкой — около 592 ₽ за штуку. Успели вовремя, чтобы самым хрупким пациентам было из чего есть.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '05_photo',
+            caption: 'Первые кормления из новых бутылочек Pigeon в ДГБ № 1.'
+          }
+        ]
+      },
+      {
+        id: '06',
+        tag: 'ВОЛОГДА • ВОДКБ',
+        title: 'ЕВРОРЕМОНТ КОСТЕЙ',
+        boardLines: ['ЕВРОРЕМОНТ', 'КОСТЕЙ'],
+        visualType: 'png',
+        hotspot: {
+          top: '63.5%', left: '43.5%', width: '51.5%', height: '19%',
+          clipPath: 'polygon(2% 28%, 46% 24%, 60% 2%, 98% 4%, 98% 78%, 74% 94%, 38% 92%, 2% 84%)'
+        },
+        boardStyle: { isLarge: true, titleSize: '4.6cqw', maxWidth: '54%' },
+        minusSubhead: 'Когда вместо медтехники в операционную берут инструмент из хозмага',
+        minusPages: [
+          {
+            body: `<p>В российских больницах дефицит оборудования порой доходит до абсурда: в 2019 году в Иркутске травматологам выдали строительные перфораторы вместо медицинских дрелей, в 2021-м в красноярской БСМП нейрохирург рассказал о покупке дрелей в хозмаге для трепанации черепа, а в Благовещенске в 2018-м перевязки фиксировали канцелярским скотчем вместо пластыря. В экстренных сельских историях доходило и до ржавых плоскогубцев с дренажем из пакета.</p>`
+          },
+          {
+            body: `<p>Со строительными дрелями в костной хирургии рисков сразу несколько. Обычный инструмент тяжело простерилизовать стандартными методами (что повышает риск инфекции), а промышленные смазки для медтехники недопустимы. При неправильной скорости и избыточном усилии кость перегревается вплоть до ожога и гибели клеток — после такого переломы срастаются хуже. К тому же тяжёлый, плохо сбалансированный инструмент, шум и вибрация затягивают операцию и выматывают хирургов, из-за чего падает точность движений и растёт риск ошибки.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>В ноябре мы передали Вологодской областной детской клинической больнице две медицинские канюлированные дрели <strong>BJ4103B</strong> (в бюджете больницы на 2026 год этой статьи не было). Вся поставка обошлась в <strong>458 100 ₽</strong>. Эти дрели закрывают сразу все проблемы из верхнего окошка. Они проходят паровую стерилизацию при 134 °C и плавно держат нужные обороты — так проще беречь кость от перегрева и точнее работать с мелкими детскими структурами.</p>`
+          },
+          {
+            body: `<p>Специальный хирургический инструмент помогает экономить время операции и беречь силы врача на смене, при нагрузке минимум 40 плановых операций в месяц (от 480 в год), плюс экстренные травмы. На 2027 год две такие же дрели уже запросила ещё одна районная больница области: значит, потребность системная, и мы закрываем её по-настоящему безопасно.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '06_photo',
+            caption: 'Комплект хирургической канюлированной дрели BJ4103B для ВОДКБ.'
+          }
+        ]
+      },
+      {
+        id: '07',
+        tag: 'УФА • ГКБ № 13',
+        title: 'КОМАРИК УКУСИТ',
+        boardLines: ['КОМАРИК', 'УКУСИТ'],
+        visualType: '3d',
+        model: 'needle',
+        hotspot: {
+          top: '77.5%', left: '5%', width: '24%', height: '14%',
+          clipPath: 'polygon(4% 4%, 56% 4%, 96% 36%, 84% 76%, 48% 96%, 4% 88%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.75cqw', miniStampSize: '1.35cqw', stampStack: true },
+        minusSubhead: '',
+        minusPages: [
+          {
+            body: `<p>Когда у человека подозревают рак крови, обычный анализ даёт только тревожный сигнал. Чтобы точно подтвердить диагноз и подобрать лечение, нужно взять образец костного мозга — буквально проколоть иглой грудину или тазовую кость и вытянуть материал изнутри. При острых формах счёт идёт на дни и недели: медлить нельзя, а впереди пациента могут ждать ещё и повторные пункции для контроля терапии.</p>`
+          },
+          {
+            body: `<p>Это одна из самых пугающих процедур в гематологии. Местное обезболивание помогает слабо — в момент, когда игла проходит в кость, бывает резко и сильно больно. В больницах до сих пор встречаются многоразовые металлические иглы (вроде иглы Кассирского), которые закручивают в кость вручную и снова стерилизуют, а при заборе кусочка ткани бюджетные иглы без экстрактора требуют выламывающих движений. Когда не хватает острых одноразовых игл, пациенту приходится терпеть лишнюю боль и травму.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>Когда у человека подозревают рак крови, ему и так страшно до оцепенения. И меньше всего он должен думать о том, хватит ли в отделении нормальной иглы — и сколько раз придётся терпеть прокол кости, чтобы узнать свой диагноз.</p>`
+          },
+          {
+            body: `<p>Весной 2026 года мы закрыли этот вопрос для гематологического отделения ГКБ № 13 в Уфе: привезли <strong>325 одноразовых игл PEN-BONE 15G на 351 000 ₽</strong>. Всего 1 080 ₽ за одну процедуру — и за этими деньгами стоит меньше боли, меньше травмы и возможность начать или скорректировать лечение без потери дней. А для фонда это ещё и вход в новый регион — Башкортостан, где теперь знают, что «Большая помощь» приходит туда, где тяжело по-настоящему.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '07_photo',
+            caption: 'Стернальная пункция костного мозга — 325 стерильных игл PEN-BONE 15G для ГКБ № 13 в Уфе.'
+          }
+        ]
+      },
+      {
+        id: '08',
+        tag: 'ВСЯ СТРАНА • ПОДКАСТ',
+        title: 'БЕЗКВАРТИРНЫЙ ВОПРОС',
+        boardLines: ['БЕЗКВАРТИРНЫЙ', 'ВОПРОС'],
+        visualType: 'png',
+        hotspot: {
+          top: '84.5%', left: '31%', width: '29%', height: '12.5%',
+          clipPath: 'polygon(14% 12%, 62% 8%, 96% 36%, 96% 88%, 74% 96%, 6% 96%, 4% 46%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.0cqw', miniStampSize: '1.35cqw' },
+        minusSubhead: '',
+        minusPages: [
+          {
+            label: '1 / 4 · Деньги и жильё',
+            body: `<p>Удобно думать, что на улице оказываются «какие-то другие люди». На деле от неё отделяют пара плохих месяцев. По опросам «инФОМ» для ЦБ, в среднем за 2026 год финансовой подушки безопасности не было у <strong>61% россиян</strong>, а к концу года эта доля доходила до <strong>65%</strong>. Даже после небольшого снижения ставок в декабре средняя аренда в городах-миллионниках держится на уровне <strong>49 600 ₽</strong> в месяц, а средняя однушка обходится в <strong>31 300 ₽</strong>. Потерял работу, заболел, задержали зарплату, и платить за крышу над головой уже нечем. В материалах «Ночлежки» за 2025 год <strong>26,7%</strong> обратившихся потеряли возможность снимать жильё, а <strong>22,3%</strong> назвали причиной потерю работы.</p>`
+          },
+          {
+            label: '2 / 4 · Домашнее насилие',
+            body: `<p>Второй маршрут на улицу лежит через дом, в котором невозможно оставаться. В России с 2017 года первые побои в семье вывели из уголовной статьи, а отдельного закона о защите от домашнего насилия так и нет. Из-за бессилия системы люди годами повторяют горькую фразу «когда убьют, тогда и приходите». По исследованию Консорциума женских НПО (опубликовано в Forbes Woman в ноябре 2026 года), в 2024–2025 годах <strong>71% убитых в России женщин</strong> стали жертвами домашнего насилия. В годовом отчёте «Ночлежки» за 2025 год семейные проблемы (включая конфликты и насилие) указали <strong>25,7% людей</strong>. Иногда человек буквально убегает в никуда, чтобы выжить.</p>`
+          },
+          {
+            label: '3 / 4 · Психика и выгорание',
+            body: `<p>Третий риск касается почти любого, у кого кончаются силы. В 2026 году можно сломаться от переработки, утраты близкого и постоянных новостей о войнах и катастрофах. За январь–октябрь 2026 года в России продали <strong>23,3 млн упаковок антидепрессантов</strong> (потребление выросло на 23% год к году). Заболевания и травмы в годовом отчёте «Ночлежки» за 2025 год назвали причиной бездомности <strong>16,8% людей</strong>. Когда психика не выдерживает, трудно удерживать работу, документы и жильё, а в отдельных регионах на 100 тысяч жителей приходится всего 2–3 психиатра при медиане ВОЗ 13.</p>`
+          },
+          {
+            label: '4 / 4 · Общество и статистика',
+            body: `<p>При этом общество отворачивается. По опросу ФОМ (декабрь 2026 года), <strong>35% россиян</strong> относятся к бездомным с опаской, ещё <strong>35%</strong> говорят, что в их городе или посёлке таких людей нет. Мест в приютах катастрофически мало: в Москве, по оценке исследования Validata, живут около <strong>238 000 бездомных</strong>, а во всех государственных и благотворительных приютах и ночлежках набралось не больше <strong>1 000 мест</strong>. По последним открытым данным Росстата за 2023 год, умерли 57,5 тысячи бездомных, и медианный возраст их смерти составил 53,7 года, примерно на 19 лет меньше, чем у людей с домом. В декабре 2025 года «Ночлежка» сообщила, что Росстат перестал предоставлять и эту статистику.</p>`
+          }
+        ],
+        plusSubhead: '',
+        plusPages: [
+          {
+            body: `<p>При этом люди в России готовы откликаться: по тому же декабрьскому опросу ФОМ, помогать бездомным уже доводилось <strong>59% россиян</strong>, а поддержать сбор еды и вещей готов <strong>81%</strong>. Многим не хватает честного разговора, чтобы увидеть живых людей и понять, как устроена поддержка.</p>`
+          },
+          {
+            body: `<p>В августе 2026 года мы запустили собственный социальный подкаст <strong>«Большая помощь»</strong>. Первый выпуск (1:16:37) посвятили теме бездомности и разговору «без мифов и стереотипов». Гостем стал директор петербургского Центра учёта и социального обслуживания граждан без определённого места жительства. Этому же учреждению фонд в марте 2026 года передал четыре механические кровати MED-MOS, матрасы и опоры под спину. Выпуск собрал больше <strong>7 360 просмотров</strong> в VK Видео. За август о запуске написали 4 раза в профильных медиа и каналах, включая Агентство социальной информации и «Журнал о благотворительности». Для программы это шаг за пределы закупок: мы говорим с обществом о сложных темах и приводим вокруг фонда новую аудиторию.</p>`
+          },
+          {
+            isPhoto: true,
+            photoKey: '08_photo',
+            caption: 'Первый выпуск социального подкаста «Большая помощь» о бездомности.'
+          }
+        ]
+      },
+      {
+        id: '09',
+        tag: '2027 • ПРОГНОЗ VS ПЛАН',
+        title: 'ОПТИМИЗИРОВАЛИ',
+        boardLines: ['ОПТИМИЗИРОВАЛИ'],
+        visualType: 'png',
+        hotspot: {
+          top: '84.5%', left: '64.5%', width: '30.5%', height: '12.5%',
+          clipPath: 'polygon(4% 14%, 56% 14%, 84% 4%, 98% 12%, 96% 80%, 76% 96%, 20% 94%, 4% 76%)'
+        },
+        boardStyle: { isLarge: false, titleSize: '3.0cqw', miniStampSize: '1.35cqw' },
+        minusSubhead: 'Бюджеты режут, а «малозагруженные» больницы предлагают закрывать',
+        minusPages: [
+          {
+            body: `<p>В 2027 год региональная медицина входит с затянутым поясом. По проекту федерального бюджета расходы на здравоохранение сокращаются на <strong>6,8%</strong>, а в региональных проектах бюджетов на 2027 год финансирование медицины в среднем урезают ещё жёстче — на <strong>14,2%</strong>. Это видно по конкретным регионам: например, в Архангельской области в проекте бюджета на 2027 год финансирование всей социальной сферы уменьшают на <strong>12 млрд рублей</strong>, из них на здравоохранение — примерно на <strong>3 млрд</strong>, на фоне продолжающейся реорганизации и оптимизации больниц.</p>`
+          },
+          {
+            body: `<p>По стране за первое полугодие 2026 года уже закрылись <strong>167 медицинских организаций</strong>, а почти <strong>40%</strong> клиник фиксировали убытки («Медвестник», сентябрь 2026). Осенью 2026-го в Совете Федерации и вовсе предложили провести ревизию и закрывать «малозагруженные» больницы ради экономии — в первую очередь это бьёт по сёлам и малым городам, где до ближайшей помощи и так ехать десятки километров.</p>`
+          }
+        ],
+        plusSubhead: 'План на 2027: помогать ещё большему числу людей вопреки всему',
+        plusPages: [
+          {
+            body: `
+              <p>Если система сжимается, наша задача — расширяться и бить точнее. В 2027 год «Большая помощь» заходит с конкретным планом:</p>
+              <ul>
+                <li><strong>Масштабировать обучение врачей.</strong> Точечные очные стажировки (как с детскими хирургами ВОДКБ) дают эффект на годы — будем системно развивать это направление.</li>
+                <li><strong>Приходить в новые небогатые регионы.</strong> Ехать туда, где дефицит бюджетов чувствуется острее всего, и закрывать острые запросы на местах (на январь 2027-го уже стоит приоритетный кейс с хирургическими дрелями для районной больницы).</li>
+              </ul>
+            `
+          },
+          {
+            body: `
+              <ul>
+                <li><strong>Создавать обучающие мероприятия для соцучреждений.</strong> Поддерживать не только больницы, но и команды интернатов, центров помощи и приютов знаниями и практикой.</li>
+                <li><strong>Побеждать в грантах и премиях.</strong> Привлекать новые ресурсы и партнёров, чтобы программа росла и помогала ещё большему числу людей — вопреки всем сокращениям.</li>
+              </ul>
+            `
+          },
+          {
+            isPhoto: true,
+            photoKey: '09_photo',
+            caption: '2027: растём вверх и помогаем вопреки всем сокращениям.'
+          }
+        ]
+      }
+    ];
 
-        const maxH = Math.max(18, host.clientHeight - 24);
-        const maxW = Math.max(36, host.clientWidth - 16);
-        let guard = 0;
+    // =========================================================================
+    // 2. STATE & SMART MULTI-EXTENSION ASSET LOADER
+    // =========================================================================
+    const STORAGE_KEY = 'bp_advent_2026_opened_v5';
+    let openedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeIdx = 0;
+    let isPlusState = false;
+    let minusPageIdx = 0;
+    let plusPageIdx = 0;
 
-        while (guard < 16 && (el.scrollHeight > maxH || el.scrollWidth > maxW)) {
-          currentPx *= 0.9;
-          el.style.fontSize = `${currentPx.toFixed(1)}px`;
-          guard++;
+    const ASSET_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.jfif'];
+    const assetOverrides = {};
+    const resolvedAssetCache = {};
+
+    const ASSET_SLOTS = [
+      { group: 'Интерфейс', key: 'splash_bg', label: 'Экран 1: Фон (мандарины)' },
+      { group: 'Интерфейс', key: 'board_bg', label: 'Экран 2: Доска 9:16 (хром)' },
+      { group: 'Интерфейс', key: 'btn_chrome', label: 'Хромовая рамка кнопки' },
+      { group: '2.5D PNG-объекты', key: '03_minus', label: '03 Ретро-медицина (Минус)' },
+      { group: '2.5D PNG-объекты', key: '03_plus', label: '03 Ретро-медицина (Плюс)' },
+      { group: '2.5D PNG-объекты', key: '04_minus', label: '04 Записки врача (Минус)' },
+      { group: '2.5D PNG-объекты', key: '04_plus', label: '04 Записки врача (Плюс)' },
+      { group: '2.5D PNG-объекты', key: '06_minus', label: '06 Евроремонт костей (Минус)' },
+      { group: '2.5D PNG-объекты', key: '06_plus', label: '06 Евроремонт костей (Плюс)' },
+      { group: '2.5D PNG-объекты', key: '08_minus', label: '08 Безквартирный (Минус)' },
+      { group: '2.5D PNG-объекты', key: '08_plus', label: '08 Безквартирный (Плюс)' },
+      { group: '2.5D PNG-объекты', key: '09_minus', label: '09 Оптимизировали (Минус)' },
+      { group: '2.5D PNG-объекты', key: '09_plus', label: '09 Оптимизировали (Плюс)' },
+      { group: 'Реальные фото кейсов', key: '01_photo', label: '01 Фото: Пробирка Шрёдингера' },
+      { group: 'Реальные фото кейсов', key: '02_photo', label: '02 Фото: Один за всех' },
+      { group: 'Реальные фото кейсов', key: '03_photo', label: '03 Фото: Ретро-медицина' },
+      { group: 'Реальные фото кейсов', key: '04_photo', label: '04 Фото: Записки врача' },
+      { group: 'Реальные фото кейсов', key: '05_photo', label: '05 Фото: Молочная версия' },
+      { group: 'Реальные фото кейсов', key: '06_photo', label: '06 Фото: Евроремонт костей' },
+      { group: 'Реальные фото кейсов', key: '07_photo', label: '07 Фото: Комарик укусит' },
+      { group: 'Реальные фото кейсов', key: '08_photo', label: '08 Фото: Безквартирный вопрос' },
+      { group: 'Реальные фото кейсов', key: '09_photo', label: '09 Фото: Оптимизировали' }
+    ];
+
+    /**
+     * Auto-probes ./assets/{key} with extensions ['.png', '.jpg', '.jpeg', '.webp', '.jfif']
+     */
+    function resolveAssetUrl(key, onSuccess, onFail) {
+      if (assetOverrides[key]) {
+        onSuccess(assetOverrides[key]);
+        return;
+      }
+      if (resolvedAssetCache[key]) {
+        onSuccess(resolvedAssetCache[key]);
+        return;
+      }
+
+      let idx = 0;
+      function tryNext() {
+        if (idx >= ASSET_EXTS.length) {
+          if (onFail) onFail();
+          return;
         }
+        const candidate = `./assets/${key}${ASSET_EXTS[idx]}`;
+        idx++;
+        const probe = new Image();
+        probe.onload = () => {
+          resolvedAssetCache[key] = candidate;
+          onSuccess(candidate);
+        };
+        probe.onerror = tryNext;
+        probe.src = candidate;
+      }
+      tryNext();
+    }
+
+    // DOM References
+    const screenSplash = document.getElementById('screenSplash');
+    const screenBoard = document.getElementById('screenBoard');
+    const screenModal = document.getElementById('screenModal');
+    const modalShell = document.getElementById('modalShell');
+    const boardStage = document.getElementById('boardStage');
+    const imgBoardBg = document.getElementById('imgBoardBg');
+    const boardCounter = document.getElementById('boardCounter');
+    const hotspotsLayer = document.getElementById('hotspotsLayer');
+    const btnChromeStage = document.getElementById('btnChromeStage');
+    const imgBtnChrome = document.getElementById('imgBtnChrome');
+    const assetDrawer = document.getElementById('assetDrawer');
+    const assetList = document.getElementById('assetList');
+
+    // =========================================================================
+    // 3. GLOBAL ASSETS LOADER
+    // =========================================================================
+    function refreshGlobalAssets() {
+      resolveAssetUrl('splash_bg', (url) => {
+        screenSplash.style.backgroundImage = `
+          linear-gradient(180deg, rgba(2, 6, 12, 0.84) 0%, rgba(4, 11, 24, 0.34) 38%, rgba(4, 11, 24, 0.54) 74%, rgba(2, 6, 12, 0.92) 100%),
+          url('${url}')
+        `;
+      });
+
+      resolveAssetUrl('board_bg', (url) => {
+        imgBoardBg.src = url;
+        imgBoardBg.classList.remove('hidden');
+        boardStage.classList.remove('board-fallback-mode');
+      }, () => {
+        imgBoardBg.classList.add('hidden');
+        boardStage.classList.add('board-fallback-mode');
+      });
+
+      resolveAssetUrl('btn_chrome', (url) => {
+        imgBtnChrome.src = url;
+        imgBtnChrome.classList.remove('hidden');
+        btnChromeStage.classList.add('has-chrome-frame');
+      }, () => {
+        imgBtnChrome.classList.add('hidden');
+        btnChromeStage.classList.remove('has-chrome-frame');
       });
     }
 
+    // =========================================================================
+    // 4. SCREEN 2: BOARD RENDERING (PURE CSS CQW — NO JS FONT SHRINKING)
+    // =========================================================================
     function renderBoard() {
       boardCounter.textContent = `[ ОТКРЫТО: ${openedIds.size} / ${CASES.length} ]`;
+      boardStage.classList.toggle('case-01-opened', openedIds.has('01'));
       hotspotsLayer.innerHTML = '';
-
-      const stageW = boardStage.clientWidth || 430;
 
       CASES.forEach((c, idx) => {
         const isOpened = openedIds.has(c.id);
@@ -326,80 +1484,556 @@
         btn.style.left = c.hotspot.left;
         btn.style.width = c.hotspot.width;
         btn.style.height = c.hotspot.height;
+        btn.style.clipPath = c.hotspot.clipPath;
+        btn.style.webkitClipPath = c.hotspot.clipPath;
         if (bs.paddingLeft) btn.style.paddingLeft = bs.paddingLeft;
+        if (bs.paddingRight) btn.style.paddingRight = bs.paddingRight;
         btn.setAttribute('aria-label', `Открыть кейс ${c.id}: ${c.title}`);
 
-        const cqwMatch = String(bs.titleSize || '3.3cqw').match(/([\d.]+)/);
-        const baseCqw = cqwMatch ? parseFloat(cqwMatch[1]) : 3.3;
-        const basePx = Math.max(9.5, (stageW * baseCqw) / 100);
+        const linesHtml = c.boardLines.map(line => `<span class="title-line">${line}</span>`).join('');
 
-        const titleClasses = [
-          'board-bubble-title',
-          bs.nowrap ? 'is-single-line' : ''
-        ].filter(Boolean).join(' ');
+        let headerRightStamp = '';
+        let largePocketStamp = '';
 
-        const titleStyles = [
-          `font-size: ${basePx.toFixed(1)}px`,
-          bs.lineHeight ? `line-height: ${bs.lineHeight}` : '',
-          bs.maxWidth ? `max-width: ${bs.maxWidth}` : ''
-        ].filter(Boolean).join('; ');
-
-        let openedOverlayHtml = '';
         if (isOpened) {
           if (bs.isLarge) {
-            openedOverlayHtml = `
-              <div class="absolute pointer-events-none" style="right: 3%; top: ${bs.stampTop || '14%'}; max-width: 36%; z-index: 15;">
-                <span class="laser-stamp leading-tight" style="font-size: clamp(7.5px, 2.7cqw, 11.5px); padding: 1cqw 1.8cqw;">
-                  <span class="tick-plus text-cyan-300 -top-1.5 -left-1.5">+</span>
-                  <span class="tick-plus text-emerald-300 -bottom-1.5 -right-1.5">+</span>
-                  <span class="laser-stamp-text">ПОМОЩЬ<br>ДОШЛА</span>
+            largePocketStamp = `
+              <div class="absolute pointer-events-none flex items-center justify-center" style="right: 3.5%; top: 14%; width: 37%; z-index: 16;">
+                <span class="laser-stamp-lg" style="font-size: 3.4cqw;">
+                  <span class="laser-corner tl"></span>
+                  <span class="laser-corner tr"></span>
+                  <span class="laser-corner bl"></span>
+                  <span class="laser-corner br"></span>
+                  <span class="laser-dash left"></span>
+                  <span class="laser-dash right"></span>
+                  <span class="st-cyan">ПОМОЩЬ</span>
+                  <span class="st-pink">ДОШЛА</span>
                 </span>
               </div>
             `;
           } else {
-            openedOverlayHtml = `<span class="mini-done-badge">[ ✓ ДОШЛА ]</span>`;
+            headerRightStamp = `
+              <span class="laser-stamp-mini" style="font-size: ${bs.miniStampSize || '1.5cqw'};">
+                <span class="br">[</span><span class="w1">ПОМОЩЬ</span><span class="w2">ДОШЛА</span><span class="br">]</span>
+              </span>
+            `;
           }
         }
 
+        const headerClass = bs.stampStack ? 'board-bubble-header flex-col items-start gap-0.5' : 'board-bubble-header';
+
         btn.innerHTML = `
-          <div class="hotspot-glow"></div>
-          <div class="board-hotspot-inner">
-            <div class="font-mono-tech leading-none text-cyan-100/75" style="font-size: clamp(7.5px, 2.35cqw, 10.5px); margin-bottom: 0.6cqw;">${c.id}</div>
-            <div class="${titleClasses}" data-base-px="${basePx.toFixed(1)}" style="${titleStyles}">
-              ${c.boardTitle || c.title}
+          <div class="hotspot-aurora"></div>
+          <div class="board-hotspot-inner" style="${bs.maxWidth ? `max-width: ${bs.maxWidth};` : ''}">
+            <div class="${headerClass}">
+              <span class="board-bubble-num">${c.id}</span>
+              ${headerRightStamp}
+            </div>
+            <div class="board-bubble-title" style="font-size: ${bs.titleSize || '3.6cqw'};">
+              ${linesHtml}
             </div>
           </div>
-          ${openedOverlayHtml}
+          ${largePocketStamp}
         `;
 
         btn.addEventListener('click', () => openCaseModal(idx));
         hotspotsLayer.appendChild(btn);
       });
-
-      requestAnimationFrame(fitBoardTitles);
     }
 
     // =========================================================================
-    // 8. SCREEN 3: CASE MODAL RENDERING
-<!-- ... existing code ... -->
+    // 5. THREE.JS 3D ENGINE (CASES 01, 02, 05, 07)
+    // =========================================================================
+    let threeScene, threeCamera, threeRenderer, activeGroup;
+    let keyLight, rimLight, coreLight;
+    let isDragging3D = false, prevPointerX = 0, prevPointerY = 0;
+    let targetRotX = 0.15, targetRotY = 0;
+
+    const heroStage = document.getElementById('heroStage');
+    const threeCanvas = document.getElementById('threeCanvas');
+    const tiltStage = document.getElementById('tiltStage');
+    const tiltCard = document.getElementById('tiltCard');
+    const tiltImg = document.getElementById('tiltImg');
+    const tiltSheen = document.getElementById('tiltSheen');
+    const pngMissingHint = document.getElementById('pngMissingHint');
+    const pngMissingText = document.getElementById('pngMissingText');
+
+    function initThreeEngine() {
+      try {
+        if (typeof THREE === 'undefined') return;
+        threeScene = new THREE.Scene();
+        threeCamera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        threeCamera.position.set(0, 0, 5.2);
+
+        threeRenderer = new THREE.WebGLRenderer({ canvas: threeCanvas, alpha: true, antialias: true });
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const ambient = new THREE.AmbientLight(0x88bbdd, 0.8);
+        threeScene.add(ambient);
+
+        keyLight = new THREE.DirectionalLight(0x5df9ff, 2.2);
+        keyLight.position.set(4, 5, 5);
+        threeScene.add(keyLight);
+
+        rimLight = new THREE.PointLight(0xff5cc8, 2.0, 15);
+        rimLight.position.set(-4, -2, 3);
+        threeScene.add(rimLight);
+
+        coreLight = new THREE.PointLight(0x5df9ff, 1.8, 10);
+        coreLight.position.set(0, 0, 2);
+        threeScene.add(coreLight);
+
+        resizeThree();
+      } catch (err) {
+        console.warn('Three.js init fallback:', err);
+      }
+    }
+
+    function resizeThree() {
+      if (!threeRenderer || !threeCamera) return;
+      const w = heroStage.clientWidth || 380;
+      const h = heroStage.clientHeight || 210;
+      threeCamera.aspect = w / h;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(w, h, false);
+    }
+
+    function build3DModel(type, plusMode) {
+      if (!threeScene) return;
+      if (activeGroup) threeScene.remove(activeGroup);
+
+      activeGroup = new THREE.Group();
+      const accentHex = plusMode ? 0x38f9a5 : 0x5df9ff;
+      const secondaryHex = plusMode ? 0x0b5836 : 0x0f3a80;
+
+      keyLight.color.setHex(plusMode ? 0x38f9a5 : 0x7ec8e3);
+      rimLight.color.setHex(plusMode ? 0x18ff8a : 0x5df9ff);
+      coreLight.color.setHex(accentHex);
+
+      const chromeMat = new THREE.MeshStandardMaterial({
+        color: 0xdceeff,
+        metalness: 0.94,
+        roughness: 0.12
+      });
+
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: plusMode ? 0x88ffdd : 0x99d6ff,
+        transparent: true,
+        opacity: 0.34,
+        metalness: 0.1,
+        roughness: 0.08
+      });
+
+      const glowMat = new THREE.MeshStandardMaterial({
+        color: accentHex,
+        emissive: accentHex,
+        emissiveIntensity: 0.88,
+        metalness: 0.25,
+        roughness: 0.2
+      });
+
+      if (type === 'tube') {
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 2.4, 28, 1, true), glassMat);
+        const cap = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.07, 14, 32), chromeMat);
+        cap.position.y = 1.2;
+        cap.rotation.x = Math.PI / 2;
+        const bottom = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), glassMat);
+        bottom.position.y = -1.2;
+        activeGroup.add(tube, cap, bottom);
+
+        for (let i = 0; i < 14; i++) {
+          const t = (i / 13) * Math.PI * 2.4;
+          const y = -0.9 + (i / 13) * 1.8;
+          const x = Math.cos(t) * 0.22;
+          const z = Math.sin(t) * 0.22;
+          const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), glowMat);
+          s1.position.set(x, y, z);
+          const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), chromeMat);
+          s2.position.set(-x, y, -z);
+          activeGroup.add(s1, s2);
+        }
+
+        for (let i = 0; i < 5; i++) {
+          const ang = (i / 5) * Math.PI * 2;
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), chromeMat);
+          orb.position.set(Math.cos(ang) * 1.25, Math.sin(ang * 2) * 0.45, Math.sin(ang) * 1.25);
+          activeGroup.add(orb);
+        }
+        activeGroup.rotation.z = -0.22;
+      } else if (type === 'monitor') {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.5, 0.22), chromeMat);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 1.26), new THREE.MeshStandardMaterial({
+          color: 0x04121c,
+          emissive: secondaryHex,
+          roughness: 0.2
+        }));
+        screen.position.z = 0.12;
+        activeGroup.add(frame, screen);
+
+        const pts = [
+          new THREE.Vector3(-0.9, 0, 0.15),
+          new THREE.Vector3(-0.45, 0, 0.15),
+          new THREE.Vector3(-0.3, 0.36, 0.15),
+          new THREE.Vector3(-0.15, -0.45, 0.15),
+          new THREE.Vector3(0.05, 0.52, 0.15),
+          new THREE.Vector3(0.22, -0.25, 0.15),
+          new THREE.Vector3(0.38, 0, 0.15),
+          new THREE.Vector3(0.9, 0, 0.15)
+        ];
+        const ecg = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 36, 0.036, 8, false), glowMat);
+        activeGroup.add(ecg);
+
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.05, 14, 48), chromeMat);
+        halo.rotation.x = 1.25;
+        activeGroup.add(halo);
+      } else if (type === 'bottle') {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.6, 1.68, 28), glassMat);
+        body.position.y = -0.25;
+        const liquid = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.52, 1.0, 24), glowMat);
+        liquid.position.y = -0.52;
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.53, 0.26, 24), chromeMat);
+        collar.position.y = 0.68;
+        const nipple = new THREE.Mesh(new THREE.ConeGeometry(0.23, 0.5, 20), glassMat);
+        nipple.position.y = 1.05;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.075, 16, 44), chromeMat);
+        ring.rotation.x = 1.15;
+        activeGroup.add(body, liquid, collar, nipple, ring);
+      } else if (type === 'needle') {
+        const capsule = new THREE.Mesh(new THREE.OctahedronGeometry(0.72, 0), glassMat);
+        capsule.scale.set(0.52, 1.8, 0.52);
+        const needle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.014, 2.45, 16), chromeMat);
+        const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.05, 14, 40), chromeMat);
+        r1.rotation.x = 1.2;
+        const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.04, 14, 40), glowMat);
+        r2.rotation.y = 1.1;
+        activeGroup.add(capsule, needle, r1, r2);
+      }
+
+      threeScene.add(activeGroup);
+    }
+
+    function animateLoop() {
+      requestAnimationFrame(animateLoop);
+      if (threeRenderer && threeScene && threeCamera && !threeCanvas.classList.contains('hidden') && activeGroup) {
+        if (!isDragging3D) targetRotY += 0.008;
+        activeGroup.rotation.y += (targetRotY - activeGroup.rotation.y) * 0.1;
+        activeGroup.rotation.x += (targetRotX - activeGroup.rotation.x) * 0.1;
+        threeRenderer.render(threeScene, threeCamera);
+      }
+    }
+
+    // Pointer / Touch interaction for 3D drag and 2.5D PNG tilt
+    heroStage.addEventListener('pointerdown', (e) => {
+      isDragging3D = true;
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => { isDragging3D = false; });
+
+    heroStage.addEventListener('pointermove', (e) => {
+      if (isDragging3D && !threeCanvas.classList.contains('hidden')) {
+        const dx = e.clientX - prevPointerX;
+        const dy = e.clientY - prevPointerY;
+        targetRotY += dx * 0.012;
+        targetRotX = Math.max(-1.1, Math.min(1.1, targetRotX + dy * 0.012));
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
+      }
+
+      if (!tiltStage.classList.contains('hidden')) {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const rotY = (nx - 0.5) * 24;
+        const rotX = (0.5 - ny) * 20;
+        tiltCard.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(1.03)`;
+        tiltSheen.style.opacity = '1';
+        const sheenColor = isPlusState ? 'rgba(56, 249, 165, 0.38)' : 'rgba(93, 249, 255, 0.36)';
+        tiltSheen.style.background = `radial-gradient(circle 160px at ${(nx * 100).toFixed(1)}% ${(ny * 100).toFixed(1)}%, ${sheenColor} 0%, transparent 72%)`;
+      }
+    });
+
+    heroStage.addEventListener('pointerleave', () => {
+      tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      tiltSheen.style.opacity = '0';
+    });
+
+    // =========================================================================
+    // 6. SCREEN 3: MODAL LOGIC (PAGINATED MINUS ↔ PAGINATED PLUS)
+    // =========================================================================
+    function updateHeroStage() {
+      const c = CASES[activeIdx];
+      targetRotX = 0.15;
+      targetRotY = 0;
+      pngMissingHint.classList.add('hidden');
+
+      if (c.visualType === 'png') {
+        const suffix = isPlusState ? 'plus' : 'minus';
+        const key = `${c.id}_${suffix}`;
+        resolveAssetUrl(key, (url) => {
+          threeCanvas.classList.add('hidden');
+          pngMissingHint.classList.add('hidden');
+          tiltStage.classList.remove('hidden');
+          tiltImg.src = url;
+        }, () => {
+          threeCanvas.classList.add('hidden');
+          tiltStage.classList.add('hidden');
+          pngMissingHint.classList.remove('hidden');
+          pngMissingText.textContent = `Файл ./assets/${key}.* не найден`;
+        });
+      } else {
+        tiltStage.classList.add('hidden');
+        pngMissingHint.classList.add('hidden');
+        threeCanvas.classList.remove('hidden');
+        build3DModel(c.model, isPlusState);
+        resizeThree();
+      }
+    }
+
+    function openCaseModal(idx) {
+      activeIdx = idx;
+      isPlusState = false;
+      minusPageIdx = 0;
+      plusPageIdx = 0;
+      screenModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderModal();
+    }
+
+    function closeCaseModal() {
+      screenModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderDots(containerId, total, current, isPlus) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('span');
+        dot.className = `pager-dot ${i === current ? (isPlus ? 'active-plus' : 'active-minus') : ''}`;
+        el.appendChild(dot);
+      }
+    }
+
+    function renderModal() {
+      const c = CASES[activeIdx];
+      document.getElementById('modalCounter').textContent = `[ ${c.id} / 09 ]`;
+      document.getElementById('modalTag').textContent = c.tag;
+      document.getElementById('modalNum').textContent = c.id;
+      document.getElementById('modalTitle').textContent = c.title;
+      document.getElementById('plusFooterIndex').textContent = `Кейс ${c.id} / 09`;
+
+      modalShell.classList.toggle('is-plus-mode', isPlusState);
+      document.getElementById('modalPlusStamp').classList.toggle('hidden', !isPlusState);
+      document.getElementById('minusView').classList.toggle('hidden', isPlusState);
+      document.getElementById('plusView').classList.toggle('hidden', !isPlusState);
+
+      updateHeroStage();
+
+      if (!isPlusState) {
+        const subEl = document.getElementById('minusSubhead');
+        if (c.minusSubhead) {
+          subEl.textContent = c.minusSubhead;
+          subEl.classList.remove('hidden');
+        } else {
+          subEl.classList.add('hidden');
+        }
+
+        const page = c.minusPages[minusPageIdx] || c.minusPages[0];
+        const badge = document.getElementById('minusPageBadge');
+        if (page.label) {
+          badge.textContent = page.label;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+        document.getElementById('minusBody').innerHTML = page.body;
+
+        document.getElementById('minusPageIndicator').textContent = `${minusPageIdx + 1} / ${c.minusPages.length}`;
+        document.getElementById('btnMinusPrev').disabled = minusPageIdx === 0;
+        document.getElementById('btnMinusNext').disabled = minusPageIdx === c.minusPages.length - 1;
+        renderDots('minusDots', c.minusPages.length, minusPageIdx, false);
+      } else {
+        const plusSubEl = document.getElementById('plusSubhead');
+        if (c.plusSubhead) {
+          plusSubEl.textContent = c.plusSubhead;
+          plusSubEl.classList.remove('hidden');
+        } else {
+          plusSubEl.classList.add('hidden');
+        }
+
+        const page = c.plusPages[plusPageIdx] || c.plusPages[0];
+        const plusBodyEl = document.getElementById('plusBody');
+
+        if (page.isPhoto) {
+          plusBodyEl.innerHTML = `
+            <div class="case-photo-card">
+              <div class="absolute top-2.5 right-2.5 z-10 px-2 py-1 rounded bg-[#020e09]/80 backdrop-blur-sm border border-emerald-400/40">
+                <span class="laser-stamp-mini" style="font-size: 9px;">
+                  <span class="br">[</span><span class="w1">ПОМОЩЬ</span><span class="w2">ДОШЛА</span><span class="br">]</span>
+                </span>
+              </div>
+              <div id="casePhotoWrap" class="w-full aspect-[4/3] bg-[#041810] flex items-center justify-center">
+                <span class="font-mono-tech text-[10px] text-emerald-200/70">Загрузка фото...</span>
+              </div>
+              <div class="case-photo-caption">${page.caption}</div>
+            </div>
+          `;
+          resolveAssetUrl(page.photoKey, (url) => {
+            const wrap = document.getElementById('casePhotoWrap');
+            if (wrap) {
+              wrap.innerHTML = `<img src="${url}" alt="${page.caption}" class="case-photo-img" />`;
+            }
+          }, () => {
+            const wrap = document.getElementById('casePhotoWrap');
+            if (wrap) {
+              wrap.innerHTML = `
+                <div class="p-4 text-center flex flex-col items-center gap-2">
+                  <div class="font-mono-tech text-[10.5px] text-emerald-100/80">Фото ./assets/${page.photoKey}.* не найдено</div>
+                  <button type="button" onclick="document.getElementById('assetDrawer').classList.remove('hidden')" class="font-mono-tech text-[9.5px] uppercase px-3 py-1.5 rounded-lg border border-emerald-300/45 bg-emerald-500/20 text-emerald-100">
+                    Загрузить в [ АССЕТЫ ]
+                  </button>
+                </div>
+              `;
+            }
+          });
+        } else {
+          plusBodyEl.innerHTML = page.body;
+        }
+
+        document.getElementById('plusPageIndicator').textContent = `${plusPageIdx + 1} / ${c.plusPages.length}`;
+        document.getElementById('btnPlusPrev').disabled = plusPageIdx === 0;
+        document.getElementById('btnPlusNext').disabled = plusPageIdx === c.plusPages.length - 1;
+        renderDots('plusDots', c.plusPages.length, plusPageIdx, true);
+      }
+    }
+
+    // =========================================================================
+    // 7. ASSET DRAWER UI
+    // =========================================================================
+    function buildAssetDrawer() {
+      assetList.innerHTML = '';
+      let lastGroup = '';
+
+      ASSET_SLOTS.forEach((slot) => {
+        if (slot.group !== lastGroup) {
+          lastGroup = slot.group;
+          const heading = document.createElement('div');
+          heading.className = 'font-mono-tech text-[10px] tracking-[0.14em] uppercase text-cyan-300/80 pt-2 pb-0.5';
+          heading.textContent = `// ${slot.group}`;
+          assetList.appendChild(heading);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[12px] font-medium text-white truncate">${slot.label}</div>
+            <div class="font-mono-tech text-[10px] text-slate-400 truncate" id="status_${slot.key}">./assets/${slot.key}.*</div>
+          </div>
+          <label class="shrink-0 font-mono-tech text-[10px] uppercase px-2.5 py-1.5 rounded-lg border border-cyan-300/40 bg-cyan-500/15 text-cyan-100 cursor-pointer hover:bg-cyan-500/25">
+            Выбрать
+            <input type="file" accept="image/*" class="hidden" data-asset-key="${slot.key}" />
+          </label>
+        `;
+        const input = row.querySelector('input');
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          assetOverrides[slot.key] = URL.createObjectURL(file);
+          const statusEl = document.getElementById(`status_${slot.key}`);
+          statusEl.textContent = `✓ ${file.name}`;
+          statusEl.className = 'font-mono-tech text-[10px] text-emerald-300 truncate';
+          refreshGlobalAssets();
+          if (!screenModal.classList.contains('hidden')) {
+            renderModal();
+          }
+        });
+        assetList.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & BOOT
+    // =========================================================================
+    document.getElementById('btnEnterBoard').addEventListener('click', () => {
+      screenSplash.classList.add('hidden');
+      screenBoard.classList.remove('hidden');
+      renderBoard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnBackToSplash').addEventListener('click', () => {
+      screenBoard.classList.add('hidden');
+      screenSplash.classList.remove('hidden');
+    });
+
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      openedIds.clear();
+      localStorage.removeItem(STORAGE_KEY);
+      renderBoard();
+    });
+
+    document.getElementById('btnSplashAssets').addEventListener('click', () => assetDrawer.classList.remove('hidden'));
+    document.getElementById('btnBoardAssets').addEventListener('click', () => assetDrawer.classList.remove('hidden'));
+    document.getElementById('btnQuickOpenAssets').addEventListener('click', () => assetDrawer.classList.remove('hidden'));
+    document.getElementById('btnCloseDrawer').addEventListener('click', () => assetDrawer.classList.add('hidden'));
+
+    document.getElementById('btnModalBack').addEventListener('click', closeCaseModal);
+    document.getElementById('btnModalClose').addEventListener('click', closeCaseModal);
+
+    document.getElementById('btnMinusPrev').addEventListener('click', () => {
+      if (minusPageIdx > 0) { minusPageIdx--; renderModal(); }
+    });
+    document.getElementById('btnMinusNext').addEventListener('click', () => {
+      if (minusPageIdx < CASES[activeIdx].minusPages.length - 1) { minusPageIdx++; renderModal(); }
+    });
+
+    document.getElementById('btnPlusPrev').addEventListener('click', () => {
+      if (plusPageIdx > 0) { plusPageIdx--; renderModal(); }
+    });
+    document.getElementById('btnPlusNext').addEventListener('click', () => {
+      if (plusPageIdx < CASES[activeIdx].plusPages.length - 1) { plusPageIdx++; renderModal(); }
+    });
+
+    document.getElementById('btnAcceptHelp').addEventListener('click', () => {
+      const c = CASES[activeIdx];
+      openedIds.add(c.id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedIds]));
+      renderBoard();
+      isPlusState = true;
+      plusPageIdx = 0;
+      renderModal();
+    });
+
+    document.getElementById('btnBackToMinus').addEventListener('click', () => {
+      isPlusState = false;
+      renderModal();
+    });
+
+    document.getElementById('btnNextCase').addEventListener('click', () => {
+      activeIdx = (activeIdx + 1) % CASES.length;
+      isPlusState = false;
+      minusPageIdx = 0;
+      plusPageIdx = 0;
+      renderModal();
+    });
+
     window.addEventListener('resize', () => {
       resizeThree();
-      fitBoardTitles();
     });
-    document.addEventListener('keydown', e => {
+
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!assetDrawer.classList.contains('hidden')) assetDrawer.classList.add('hidden');
         else if (!screenModal.classList.contains('hidden')) closeCaseModal();
       }
     });
 
-    // Boot on window.onload
     window.onload = function () {
       refreshGlobalAssets();
       renderBoard();
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitBoardTitles);
-      }
       buildAssetDrawer();
       initThreeEngine();
       animateLoop();
